@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'Noto Sans Tifinagh';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./tifinagh-tifinagh0.woff2) format('woff2');
+  unicode-range: U+02C7, U+0301-0302, U+0304, U+0306-0309, U+0323, U+0331, U+200C-200D, U+202E, U+25CC, U+2D30-2D7F;
+}

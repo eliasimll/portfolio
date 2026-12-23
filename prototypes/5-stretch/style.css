@@ -1,0 +1,71 @@
+/* Elastic: kinetic posters on one twelve-column grid. Two flat colours per poster, one grotesque, one drawn alphabet. */
+:root{--m:24px;--head:92px;--f:'Archivo',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#ff5a2c;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+html,main{overflow-x:clip}
+body{font:500 1.25rem/1.28 var(--f);letter-spacing:-.012em;color:#10111a;-webkit-font-smoothing:antialiased}
+::selection{background:#10111a;color:#fff}
+ul{list-style:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m)}
+
+/* chapters stack: each poster rises over the one before it, which squashes its letters to make room */
+.chapter{position:relative;height:calc(100vh*(var(--len) + 1))}
+.chapter + .chapter{margin-top:-100vh}
+.chapter.last{height:100vh;height:100svh}
+.poster{position:sticky;top:0;height:100vh;height:100svh;background:var(--bg);color:var(--ink);overflow:hidden}
+.word{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.word svg,#mark svg{overflow:hidden}
+
+.foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);align-items:end}
+.foot .a{grid-column:1/span 5;font-size:clamp(1.35rem,2.05vw,2rem);line-height:1.08;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.foot .b{grid-column:7/span 3;font-size:1.0625rem;line-height:1.35}
+.foot .c{grid-column:10/span 3;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.foot a{color:inherit;font-weight:650;text-decoration:none;font-size:1.25rem;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 3px no-repeat;transition:background-size .5s var(--ease),font-stretch .5s var(--ease)}
+.foot a:hover{background-size:0 3px;background-position:100% calc(100% - 6px);font-stretch:125%}
+
+/* the wordmark is the navigation */
+.mark{position:fixed;inset:0;z-index:50;pointer-events:none;color:var(--mark,#ffcfe0);transition:color .35s}
+#mark{position:absolute;inset:0;width:100%;height:100%}
+.mark a{position:absolute;top:0;left:0;pointer-events:auto;color:inherit;text-decoration:none;overflow:hidden}
+.mark a span{position:absolute;left:0;bottom:0;font-size:.95rem;font-weight:600;line-height:1.3;white-space:nowrap;opacity:var(--lab,0);transition:opacity .3s}
+.mark a:not([aria-current]):hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+
+.proj .foot .a{grid-column:1/span 3;font-size:clamp(1.35rem,1.9vw,1.85rem)}
+.proj .foot .b{grid-column:4/span 4}
+.proj .foot .made{grid-column:8/span 3;display:flex;gap:14px;align-items:center}
+.proj .foot .made svg{width:30px;height:30px;fill:currentColor}
+.proj .foot .c{grid-column:11/span 2}
+.door{position:absolute;overflow:hidden}
+.door live-screen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);--screen-radius:0px;--screen-focus:var(--ink)}
+
+.tools .poster{padding:var(--head) var(--m) var(--m)}
+#cells{position:relative;width:100%;height:100%}
+#cells li{position:absolute;left:0;top:0;overflow:hidden;background:#fff;color:#10111a;transition:background-color .35s,color .35s}
+#cells li:nth-child(3n){background:#d5d9e4}#cells li:nth-child(3n+1){background:#f3f4f8}
+#cells li.on{background:var(--b);color:var(--i)}
+#cells svg{position:absolute;left:50%;top:50%;width:var(--q);height:var(--q);transform:translate(-50%,-50%);fill:currentColor}
+#cells span{position:absolute;left:14px;bottom:10px;font-weight:650;font-size:1.25rem;letter-spacing:-.02em;white-space:nowrap;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .45s var(--ease)}
+#cells li.on span{opacity:1;transform:none}
+
+.accents ul{position:absolute;inset:0}
+.accents li{position:absolute;left:0;right:0;top:0;background:var(--bg);color:var(--ink);overflow:hidden}
+.accents p{position:absolute;left:var(--m);bottom:14px;display:grid;gap:0;line-height:1.2;width:calc((100vw - var(--m)*2)/12*2)}
+.accents b{font-weight:650;font-size:1.35rem}.accents [lang=ar],.accents [lang=zgh]{font-family:system-ui,sans-serif;letter-spacing:0}
+
+@media (max-width:820px){
+  :root{--m:16px;--head:78px}
+  body{font-size:1.0625rem}
+  .foot{row-gap:12px}
+  .foot .a,.proj .foot .a{grid-column:1/-1;font-size:1.4rem}
+  .foot .b{grid-column:1/-1;font-size:1rem}
+  .foot .c{grid-column:1/-1;flex-direction:row;gap:24px;align-items:center}
+  .proj .foot .b{display:none}
+  .proj .foot .made{grid-column:1/span 7;gap:10px}.proj .foot .made svg{width:24px;height:24px}
+  .proj .foot .c{grid-column:8/span 5;justify-content:flex-end}
+  .mark a span{font-size:.8125rem;opacity:0}.mark a[aria-current] span{opacity:var(--lab,0)}
+  #cells span{font-size:1.05rem;left:10px;bottom:7px}
+  .accents p{width:auto;grid-auto-flow:column;gap:12px;align-items:baseline;bottom:10px}
+  .accents b{font-size:1.1rem}.accents span{font-size:.95rem}
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elias, a pack of five cards</title>
+<meta name="description" content="Elias, 19, AI student in Algiers. Websites for Instagram businesses.">
+<link rel="icon" href="../../shared/icon.svg">
+<link rel="stylesheet" href="../../shared/fonts/gasoek.css">
+<link rel="stylesheet" href="../../shared/fonts/gabarito.css">
+<link rel="stylesheet" href="../../shared/fonts/lalezar.css">
+<link rel="stylesheet" href="../../shared/fonts/tifinagh.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="logo" href="#top">Elias</a><nav aria-label="Sections"><a href="#cards">Cards</a><a href="#stickers">Stickers</a><a href="#languages">Languages</a><a href="#album">Album</a></nav></header>
+<main>
+  <section class="stage" id="top">
+    <div class="pin">
+      <div class="open" id="open">
+        <h1>Open me</h1>
+        <p>Inside: one website built for an Instagram shop, three still secret, and the student who makes them.</p>
+        <button class="btn" id="rip" type="button">Open the pack</button>
+      </div>
+      <div id="texts"></div>
+      <div id="deck"></div>
+      <canvas id="pack" aria-hidden="true"></canvas>
+      <div id="tear" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="stickers" id="stickers">
+    <div class="top">
+      <h2>Stuck on my laptop</h2>
+      <p>I draw in Figma, then build in HTML, CSS, JavaScript, TypeScript and Tailwind CSS. PHP and Python run the server, with MySQL, PostgreSQL or Oracle behind them. Linux and Bash underneath, Git and GitHub for every version, Claude Code alongside. C++ is for algorithms: 150+ LeetCode problems solved.</p>
+    </div>
+    <div class="lid" id="lid"><span id="tag" aria-hidden="true">Peel one off</span></div>
+  </section>
+
+  <section class="tongues" id="languages">
+    <h2>Four rare ones</h2>
+    <ul id="langs"></ul>
+  </section>
+
+  <section class="album" id="album">
+    <div class="page">
+      <div class="top">
+        <h2>One space left</h2>
+        <div><p>Tell me what you sell, and I’ll design the card that goes here.</p>
+        <p class="acts"><a class="btn" data-mail>Write to me</a><a class="link" data-git target="_blank" rel="noopener">See my code on GitHub</a></p></div>
+      </div>
+      <ul id="slots"></ul>
+    </div>
+  </section>
+</main>
+<script src="../../shared/profile.js"></script>
+<script src="../../shared/logos.js"></script>
+<script src="../../shared/live-screen.js"></script>
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/Draggable.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/switch.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

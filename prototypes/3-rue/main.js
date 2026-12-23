@@ -1,0 +1,166 @@
+(() => {
+  const { gsap, Lenis, PROJECTS, PROFILE, LOGOS, STACK_LIST, PROJECT_LOGOS, logoSvg } = window;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)); const OPEN = innerWidth < 820 ? -0.56 : -0.75; const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const S = innerWidth < 820; let U = innerHeight / 1000, V = innerWidth / U; // U: px per unit, the scene is 1000 units tall. V: screen width in units
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  /* ---------- the hours ---------- */
+  const HOURS = [
+    [0, { sky1: '#7fcaff', sky2: '#dcf3ff', sea: '#1b6fe6', sea2: '#4d9dff', far: '#b4caf6', far2: '#d5e2fc', w: '#ffffff', ws: '#a9bef3', b: '#1246d6', bd: '#0b2f9f', ink: '#101a52', glass: '#1a2b7a', pave: '#eaeefc', road: '#8497da', leaf: '#1f9d6b', leaf2: '#0c6d50', sun: '#fff3b8', wt: '#101a52', star: '#7fcaff', lamp: '#ffffff' }],
+    [0.36, { sky1: '#2f9dff', sky2: '#bfe5ff', sea: '#0f5fe0', sea2: '#3c92ff', far: '#a3bff5', far2: '#cbdcfc', w: '#ffffff', ws: '#9db6f4', b: '#0f41cf', bd: '#0a2b98', ink: '#101a52', glass: '#182873', pave: '#e6ebfb', road: '#7a8fd8', leaf: '#189a63', leaf2: '#0a6a4a', sun: '#ffe88a', wt: '#101a52', star: '#2f9dff', lamp: '#ffffff' }],
+    [0.62, { sky1: '#ff9f5e', sky2: '#ffd994', sea: '#db5a70', sea2: '#ff9a72', far: '#dd8089', far2: '#f3a593', w: '#ffeacb', ws: '#e59287', b: '#3a3fc0', bd: '#292a94', ink: '#3a1650', glass: '#5a2a6e', pave: '#ffdcb4', road: '#b06285', leaf: '#728c41', leaf2: '#456039', sun: '#fff0c0', wt: '#3a1650', star: '#ff9f5e', lamp: '#fff0c0' }],
+    [0.8, { sky1: '#5a3cab', sky2: '#ff8582', sea: '#4b3097', sea2: '#8d4eb4', far: '#5c3a94', far2: '#7a4fae', w: '#cdb2ec', ws: '#8468c6', b: '#2d2b9e', bd: '#1f1d7c', ink: '#1a0f45', glass: '#ffcf5a', pave: '#ad94db', road: '#4c3792', leaf: '#3d5f7d', leaf2: '#2a4068', sun: '#ffd0a8', wt: '#1a0f45', star: '#8a6ad0', lamp: '#ffe08a' }],
+    [1, { sky1: '#0c1045', sky2: '#2d3396', sea: '#141a63', sea2: '#2c37a4', far: '#1c2370', far2: '#262f8a', w: '#5b6bda', ws: '#3541a6', b: '#16207a', bd: '#0f165c', ink: '#080b33', glass: '#ffd45c', pave: '#3f4bb4', road: '#161c5e', leaf: '#1f4f7a', leaf2: '#163a63', sun: '#f4f1ff', wt: '#080b33', star: '#fff6d0', lamp: '#ffe08a' }],
+  ];
+  const mixers = HOURS.slice(1).map(([, b], i) => Object.fromEntries(Object.keys(b).map((k) => [k, gsap.utils.interpolate(HOURS[i][1][k], b[k])])));
+  let lastT = -1; function hour(t) { t = Math.round(t * 400) / 400; if (t === lastT) return; lastT = t; let i = 0; while (i < HOURS.length - 2 && t > HOURS[i + 1][0]) i++; const u = clamp((t - HOURS[i][0]) / (HOURS[i + 1][0] - HOURS[i][0])); for (const k in mixers[i]) root.style.setProperty(`--${k}`, mixers[i][k](u)); }
+  hour(0); root.style.setProperty('--m1', '#c9d3ee'); root.style.setProperty('--m2', '#93a4d4'); root.style.setProperty('--m3', '#6f82bd');
+
+  /* ---------- drawing kit: flat shapes, one light from the upper left ---------- */
+  const R = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r ? ` rx="${r}"` : ''}/>`;
+  const v = (n) => `var(--${n})`; const Pa = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`;
+  const louvre = (x, y, w, h) => { let s = R(x, y, w, h, v('b')); for (let k = y + 14; k < y + h - 10; k += 15) s += R(x + 7, k, w - 14, 6, v('bd')); return s; };
+  const arch = (x, y, w, h) => `M${x} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${y + h}Z`;
+  const win = (x, y, w, h, o = {}) => { const p = w * 0.44; return `${R(x - 9, y - 9, w + 18, h + 18, v('w'))}${R(x, y, w, h, v('glass'))}${o.bare ? '' : `${R(x + w + 13, y + 12, p, h, v('ws'))}${louvre(x - p - 2, y, p, h)}${louvre(x + w + 2, y, p, h)}`}${R(x - 16, y + h + 6, w + 32, 13, v('w'))}${R(x - 16, y + h + 19, w + 40, 9, v('ws'))}`; };
+  const rail = (x, y, w, h = 66) => { let s = R(x - 10, y + h, w + 20, 14, v('w')) + R(x - 10, y + h + 14, w + 30, 12, v('ws')) + R(x, y, w, 6, v('ink')); for (let k = x; k <= x + w; k += 17) s += R(k - 1.6, y, 3.2, h, v('ink')); for (let k = x + 17; k < x + w - 17; k += 51) s += `<circle cx="${k + 8.5}" cy="${y + h * 0.45}" r="9" fill="none" stroke="${v('ink')}" stroke-width="3"/>`; return s; };
+  const crown = (x, y, w, t = 0) => { if (t === 1) return R(x - 12, y, w + 24, 26, v('w')) + R(x, y + 26, w, 14, v('ws')) + R(x + w * 0.62, y - 72, 96, 72, v('w')) + R(x + w * 0.62 + 66, y - 72, 30, 72, v('ws')); let s = R(x - 14, y, w + 28, 18, v('w')) + R(x - 14, y + 58, w + 28, 22, v('w')) + R(x, y + 80, w, 15, v('ws')); for (let k = x + 4; k < x + w - 14; k += 34) s += Pa(`M${k} ${y + 18}h16c-7 13-7 27 0 40h-16c7-13 7-27 0-40Z`, v('w')); return s; };
+  const flowers = (x, y, w, n = 22) => { let s = ''; for (let i = 0; i < n; i++) { const a = rnd(), b = rnd() ** 1.7; s += `<circle cx="${(x + a * w).toFixed(0)}" cy="${(y + b * 92 * (1 - Math.abs(a - 0.5))).toFixed(0)}" r="${(10 + rnd() * 11).toFixed(0)}" fill="${rnd() < 0.24 ? v('leaf') : rnd() < 0.3 ? '#c91560' : v('mag')}"/>`; } return s; };
+  const palm = (x, y, h, k = 1) => { const tx = x + 34 * k, ty = y - h; let s = `<path d="M${x} ${y}Q${x + 6 * k} ${y - h * 0.55} ${tx} ${ty}" stroke="${v('road')}" stroke-width="22" fill="none"/><path d="M${x + 6} ${y}Q${x + 13 * k} ${y - h * 0.55} ${tx + 5} ${ty}" stroke="${v('ink')}" stroke-width="7" fill="none" opacity=".35"/><g class="fr" style="transform-origin:${tx}px ${ty}px">`; [[-168, 180], [-140, 196], [-112, 170], [-82, 160], [-52, 178], [-24, 196], [4, 178]].forEach(([a, l], i) => { const r = a * Math.PI / 180, ex = tx + Math.cos(r) * l, ey = ty + Math.sin(r) * l * 0.72 + 62; const mx = tx + Math.cos(r) * l * 0.55, my = ty + Math.sin(r) * l * 0.95 - 16; s += Pa(`M${tx} ${ty}Q${mx.toFixed(0)} ${my.toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}Q${(mx - 4).toFixed(0)} ${(my + 46).toFixed(0)} ${tx} ${ty + 10}Z`, i % 2 ? v('leaf') : v('leaf2')); }); return `${s}<circle cx="${tx - 8}" cy="${ty + 14}" r="11" fill="${v('ora')}"/><circle cx="${tx + 11}" cy="${ty + 17}" r="11" fill="${v('ora')}"/></g>`; };
+  const dish = (x, y) => `${R(x - 3, y - 6, 6, 34, v('ink'))}<ellipse cx="${x}" cy="${y - 16}" rx="30" ry="25" fill="${v('w')}" transform="rotate(-28 ${x} ${y - 16})"/><ellipse cx="${x + 5}" cy="${y - 13}" rx="22" ry="18" fill="${v('ws')}" transform="rotate(-28 ${x} ${y - 16})"/><path d="M${x + 4} ${y - 14}L${x + 34} ${y - 40}" stroke="${v('ink')}" stroke-width="4"/>`;
+  const GY = 862; // pavement line
+  const facade = (x, y, w, tint) => `${R(x, y, w, GY - y, tint || v('w'))}${R(x + w - 26, y, 26, GY - y, v('ws'))}`;
+  const ground = (w) => `${R(-10, GY, w + 20, 52, v('pave'))}${R(-10, GY + 52, w + 20, 14, v('ws'))}${R(-10, GY + 66, w + 20, 80, v('road'))}`;
+  const lamp = (x) => `<svg style="left:calc(var(--u)*${x})" viewBox="0 0 10 1000"><circle cx="5" cy="404" r="110" fill="${v('lamp')}" opacity=".16" class="glow"/>${R(-1, 440, 12, 520, v('ink'), 4)}${R(-9, 905, 28, 60, v('ink'), 6)}${Pa('M-22 372H32L22 442H-12Z', v('lamp'))}${Pa('M-30 372L5 338L40 372Z', v('ink'))}${R(-16, 440, 42, 9, v('ink'))}</svg>`;
+
+  // pierced concrete screens, and geraniums planted in old oil tins
+  const claustra = (x, y, w, h) => { const n = Math.round(w / (h / 2)), c = w / n, r = c * 0.36; let s = R(x - 8, y - 8, w + 16, h + 16, v('ws')) + R(x, y, w, h, v('w')); for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) { const cx = x + c * (i + 0.5), cy = y + (h / 2) * (j + 0.5); s += Pa(`M${(cx - r).toFixed(1)} ${cy}L${cx.toFixed(1)} ${(cy - r).toFixed(1)}L${(cx + r).toFixed(1)} ${cy}L${cx.toFixed(1)} ${(cy + r).toFixed(1)}Z`, v('b')); } return s; };
+  const tin = (x, i) => { const c = ['#ffc72e', '#f0327a', '#ffffff'][i % 3], d = ['#dd9a10', '#b81559', '#b9c6ee'][i % 3]; let s = ''; for (let k = 0; k < 9; k++) { const a = (k / 8 - 0.5) * 2; s += `<path d="M50 905Q${50 + a * 30} 870 ${50 + a * 62} ${846 + Math.abs(a) * 34}" stroke="${v('leaf2')}" stroke-width="6" fill="none"/><circle cx="${50 + a * 58}" cy="${862 + Math.abs(a) * 28}" r="17" fill="${v(k % 2 ? 'leaf' : 'leaf2')}"/>`; } for (let k = 0; k < 7; k++) s += `<circle cx="${50 + (k / 6 - 0.5) * 112}" cy="${838 + Math.abs(k - 3) * 11 + (k % 2) * 9}" r="13" fill="${i % 3 === 1 ? v('ora') : v('mag')}"/>`; return `<svg style="left:calc(var(--u)*${x})" viewBox="0 0 100 1000">${s}${R(4, 896, 92, 100, c, 5)}${R(74, 896, 22, 100, d, 5)}${R(4, 926, 70, 34, '#101a52')}${R(74, 926, 22, 34, '#0a1138')}${R(0, 892, 100, 10, d, 4)}</svg>`; };
+
+  /* ---------- the street, block by block ---------- */
+  let X = 0; const stops = []; let html = ''; const shops = [];
+  const block = (w, svg, extra = '', cls = '') => { html += `<div class="at ${cls}" style="left:calc(var(--u)*${X});top:0;height:100%;width:calc(var(--u)*${w})"><svg viewBox="0 0 ${w} 1000" style="left:0" aria-hidden="true">${svg}</svg>${extra}</div>`; X += w; };
+  const at = (x, y, w, h) => `left:calc(var(--u)*${x});top:calc(var(--u)*${y});width:calc(var(--u)*${w});${h ? `height:calc(var(--u)*${h});` : ''}`;
+
+  // 1. home: five windows, five letters
+  (() => {
+    const n = 5, bw = S ? V - 34 : Math.min(1080, V * 0.64), bx = S ? 17 : 70, by = S ? 128 : 130; const cell = (bw - (S ? 26 : 70)) / n, ww = cell * (S ? 0.62 : 0.56), wh = S ? 150 : 300, wy = by + (S ? 128 : 150); const C = ['var(--mag)', '#0f41cf', 'var(--yel)', 'var(--ora)', '#0c8a5b']; const alt = [['E', 'ⵉ', 'إ'], ['L', 'ⵍ', 'ل'], ['I', 'ⵢ', 'ي'], ['A', 'ⴰ', 'ا'], ['S', 'ⵙ', 'س']];
+    let s = ground(V + 400) + facade(bx, by + 60, bw) + crown(bx, by - 20, bw);
+    for (let i = 0; i < n; i++) {
+      const x = bx + (S ? 13 : 35) + cell * i + (cell - ww) / 2; const p = S ? (cell - ww) / 2 - 1 : ww * 0.44;
+      s += `<g class="win" data-i="${i}">${R(x - 8, wy - 8, ww + 16, wh + 16, v('ws'))}<g class="room"><rect x="${x}" y="${wy}" width="${ww}" height="${wh}" fill="${C[i]}"/><clipPath id="w${i}"><rect x="${x}" y="${wy}" width="${ww}" height="${wh}"/></clipPath><g clip-path="url(#w${i})">${alt[i].map((t, k) => `<text class="g${k}" x="${x + ww / 2}" y="${wy + wh / 2}" text-anchor="middle" dominant-baseline="central" font-size="${S ? ww * 1.25 : [208, 104, 118][k]}" font-family="${k ? (k === 1 ? 'Noto Sans Tifinagh' : 'Rakkas') : 'Bricolage Grotesque'}" font-weight="${k ? 400 : 800}" fill="${i === 2 ? '#101a52' : '#fff'}" ${k ? 'opacity="0"' : ''}>${t}</text>`).join('')}</g></g>
+        <g class="sh l" data-o="${x - 2}">${louvre(x, wy, ww / 2, wh)}</g><g class="sh r" data-o="${x + ww + 2}">${louvre(x + ww / 2, wy, ww / 2, wh)}</g>${S ? R(x - 8, wy + wh + 4, ww + 16, 10, v('w')) + R(x - 8, wy + wh + 14, ww + 20, 7, v('ws')) : rail(x - 22, wy + wh - 58, ww + 44)}</g>`;
+    }
+    const ay = S ? 660 : 668; const aw = S ? 92 : 168; const an = S ? 3 : 4; const gap = (bw - an * aw) / (an + 1);
+    if (!S) { s += R(bx, ay - 46, bw, 14, v('w')) + R(bx, ay - 32, bw, 10, v('ws')); for (let i = 0; i < an; i++) { const x = bx + gap + i * (aw + gap); s += Pa(arch(x, ay, aw, GY - ay), v('ws')) + Pa(arch(x + 18, ay + 18, aw - 18, GY - ay - 18), v('b')) + (i % 2 ? '' : R(x + 62, 768, 74, GY - 768, v('bd'), 4)); } s += flowers(bx + cell * 3 - 20, wy + wh + 16, cell + 40, 30) + dish(bx + bw * 0.8, by - 22) + dish(bx + bw * 0.22, by - 22); s += palm(V + 150, GY + 10, 400); } else s += dish(bx + bw * 0.8, by - 20);
+    const tx = S ? bx + 20 : bx + bw + 50, ty = S ? wy + wh + 40 : 122; const tw = S ? bw - 40 : Math.max(360, V - tx - 30);
+    stops.push(['Home', 0]);
+    block(V + (S ? 60 : 330), s, `<div class="at hello" style="${at(tx, ty, tw)}"><h1 class="vh" style="position:absolute;clip-path:inset(50%)">Elias</h1><h2>I build shopfronts.</h2><p>I’m Elias, 19, and I study artificial intelligence at ENSIA in Algiers. The shops I build for live on Instagram, so I give them a street of their own. Scroll to walk down it.</p><p class="acts"><a class="btn" data-mail>Write to me</a></p></div>`);
+  })();
+
+  // 2. four shops
+  const SIGN = { crochet: ["'Rakkas'", 400, 74, '#fbe0dd', '#8c2a55'], soon1: ["'Bricolage Grotesque'", 800, 78, '#eceae4', '#151514'], soon2: ["'Bricolage Grotesque'", 800, 78, '#23272b', '#eef0ee'], soon3: ["'Bricolage Grotesque'", 800, 78, '#f4c534', '#17140a'] }; const STRIPE = { crochet: ['#f0327a', '#ffffff'], soon1: ['#151514', '#eceae4'], soon2: ['#4a5158', '#eef0ee'], soon3: ['#17140a', '#f4c534'] };
+  PROJECTS.forEach((p, i) => {
+    const w = S ? 890 : 1330, gx = S ? 40 : 110, gw = S ? V - 80 : 740, gy = S ? 316 : 372, gh = GY - gy - 26; const top = [96, 50, 110, 64][i]; const bw = S ? V - 10 : 960, bx = S ? 5 : 40; const sg = SIGN[p.id], st = STRIPE[p.id];
+    let s = ground(w) + facade(bx, top, bw, i === 1 ? undefined : undefined) + crown(bx, top - 40, bw, i % 2); const uy = top + (S ? 46 : 78); const uh = gy - uy - (S ? 108 : 150);
+    if (uh > 70) { const n = S ? 2 : 4; const c = bw / n; for (let k = 0; k < n; k++) { const ww = S ? 62 : 84; s += win(bx + c * k + (c - ww) / 2, uy, ww, Math.min(uh, 170)); } } else { s += claustra(gx + gw * 0.12, top + (S ? 64 : 74), gw * 0.76, S ? 34 : 58); if (i === 2) s += flowers(bx + bw * 0.62, top + 60, bw * 0.34, S ? 12 : 26); }
+    s += R(gx - 20, gy - 18, gw + 40, gh + 44, v('b')) + R(gx - 20, gy - 18, gw + 40, 12, v('bd')) + R(gx - 20, GY - 26, gw + 40, 26, v('bd'));
+    // awning: scalloped stripes throwing a shadow on the glass
+    let aw = ''; const N = S ? 8 : 13, a = (gw + 60) / N; for (let k = 0; k < N; k++) { const x = gx - 30 + k * a; aw += Pa(`M${x + a * 0.12 * (k < N / 2 ? 1 : 1)} ${gy - 20}H${x + a}V${gy + 34}a${a / 2} ${a / 3} 0 0 1 ${-a} 0Z`, k % 2 ? st[1] : st[0]); }
+    const bdx = S ? V + 26 : 1010, bdw = S ? Math.min(360, V - 90) : 282, bdy = S ? 392 : 470; s += Pa(`M${bdx + bdw} ${GY + 2}l74 34H${bdx + 60}l-40-34Z`, v('ws')); if (S) s += palm(w - 40, GY + 6, 520, -1); else if (i % 2) s += palm(1250, GY + 6, 470); 
+    shops.push({ id: p.id, cx: X + gx + gw / 2, x: X }); stops.push([p.name, X + gx + gw / 2]);
+    block(w, s, `
+      <div class="sign" style="${at(gx - 20, gy - (S ? 104 : 118), gw + 40, S ? 84 : 98)}--sb:${sg[3]};--sc:${sg[4]};font-family:${sg[0]};font-weight:${sg[1]};font-size:calc(var(--u)*${S ? sg[2] * 0.68 : sg[2]});font-style:${sg[5] || 'normal'}" aria-hidden="true">${p.name}</div>
+      <div class="glass" style="${at(gx, gy, gw, gh)}"><live-screen project="${p.id}" view="${S ? 'm' : 'd'}"></live-screen><div class="metal"></div></div>
+      <svg viewBox="0 0 ${w} 1000" style="left:0;pointer-events:none" aria-hidden="true"><path d="M${gx} ${gy + 30}H${gx + gw}V${gy + 58}L${gx} ${gy + 74}Z" fill="#080b33" opacity=".22"/>${aw}</svg>
+      <article class="board" style="${at(bdx, bdy, bdw, GY - bdy - 34)}"><h2>${p.name}</h2><p>${p.text}</p>${p.soon ? '' : `<p class="made" role="img" aria-label="Built with ${PROJECT_LOGOS[p.id].map((k) => LOGOS[k].name).join(', ')}">${PROJECT_LOGOS[p.id].map((k) => logoSvg(k)).join('')}</p>`}<a href="${p.url}"${p.soon ? '' : ' target="_blank" rel="noopener"'}>${p.soon ? 'Tell me when it’s ready' : 'Go inside'}</a></article>${S || i % 2 ? '' : lamp(1318)}`, 'shop');
+  });
+
+  // 3. the washing line
+  (() => {
+    const cols = S ? 6 : 6, rows = 3, sw = S ? 126 : 150, gx = S ? 176 : 214, x0 = S ? 250 : 330; const w = x0 + cols * gx + (S ? 170 : 270); const LY = S ? [300, 494, 688] : [286, 484, 682]; let s = ground(w); s += facade(-10, 90, S ? 180 : 250) + crown(-10, 50, S ? 180 : 250) + win(S ? 60 : 82, 190, 76, 150) + win(S ? 60 : 82, 440, 76, 150) + R(S ? 50 : 70, 690, 104, GY - 690, v('b')) + R(S ? 62 : 82, 706, 80, 70, v('bd')); const rx = w - (S ? 140 : 210); s += facade(rx, 130, S ? 170 : 240) + crown(rx, 90, S ? 170 : 240, 1) + win(rx + 74, 250, 72, 140) + win(rx + 74, 500, 72, 140);
+    LY.forEach((y) => { s += `<path d="M${S ? 170 : 240} ${y - 26}Q${w / 2} ${y + 30} ${rx} ${y - 26}" fill="none" stroke="${v('ink')}" stroke-width="3.500"/>`; });
+    const lum = (h) => { const n = parseInt(h.slice(1), 16); return (0.3 * (n >> 16) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255)) / 255; };
+    const sh = STACK_LIST.map((k, i) => { const c = i % cols, r = Math.floor(i / cols); const t = (x0 + c * gx + sw / 2 - (S ? 170 : 240)) / (rx - (S ? 170 : 240)); const sag = 56 * 2 * t * (1 - t); const c0 = LOGOS[k].hex, ink = lum(c0) > 0.62 ? '#101a52' : '#fff';
+      return `<li class="shirt" style="${at(x0 + c * gx, LY[r] - 34 + sag, sw)}" data-i="${i}"><svg viewBox="0 0 132 118" aria-hidden="true"><path d="M42 8L8 30l14 30 16-8v62h56V52l16 8 14-30L90 8c-6 12-42 12-48 0Z" fill="${c0}"/><path d="M94 52v62H78c8-20 8-60 2-92Z" fill="#080b33" opacity=".16"/><path d="M42 8c6 12 42 12 48 0l-7-3c-6 8-28 8-34 0Z" fill="#080b33" opacity=".3"/>${R(38, 0, 5, 18, '#c98a4b', 2)}${R(89, 0, 5, 18, '#c98a4b', 2)}<g transform="translate(47 40) scale(1.58)"><path d="${LOGOS[k].d}" fill="${ink}"/></g></svg><span>${LOGOS[k].name}</span></li>`; }).join('');
+    stops.push(['Tools', X + (S ? V / 2 : w / 2)]);
+    block(w, s, `<div class="at" style="${at(x0, S ? 104 : 92, S ? 620 : 760)}color:var(--ink)"><h2 style="font-size:max(2rem,calc(var(--u)*66))">What I wear to work</h2></div><ul>${sh}</ul>${S ? '' : lamp(286)}`);
+  })();
+
+  // 4. enamel plates
+  (() => {
+    const w = S ? 960 : 1500; let s = ground(w) + facade(20, 70, w - 60) + crown(20, 30, w - 60); const st = S ? 5 : 9; for (let k = 0; k < st; k++) s += R(w - 40 - (st - k) * 34, GY - (k + 1) * 26, (st - k) * 34 + 20, 27, k % 2 ? v('w') : v('pave')) + R(w - 40 - (st - k) * 34, GY - (k + 1) * 26, 7, 27, v('ws')); s += flowers(S ? 330 : 40, 96, S ? 300 : 420, 40);
+    const L = [['العربية', 'Arabic', 'ar'], ['ⵜⴰⵎⴰⵣⵉⵖⵜ', 'Tamazight', 'zgh'], ['Français', 'TCF, C2', 'fr'], ['English', 'EF SET, C2', 'en']]; const pw = S ? 372 : 400, ph = S ? 158 : 172; const px = S ? 70 : 560, py = S ? 372 : 270; const pos = S ? [[0, 0], [0, 190], [430, 0], [430, 190]] : [[0, 0], [430, 0], [0, 214], [430, 214]];
+    stops.push(['Languages', X + (S ? V / 2 : w / 2)]);
+    block(w, s, `<div class="at wall-t" style="${at(S ? 74 : 96, S ? 172 : 292, S ? V - 90 : 420)}"><h2>Four ways to ask for directions</h2></div><ul>${L.map(([t, l, g], i) => `<li class="plate" style="${at(px + pos[i][0], py + pos[i][1], pw, ph)}"><b lang="${g}">${t}</b><span>${l}</span></li>`).join('')}</ul>${S ? '' : lamp(1476)}`);
+  })();
+
+  // 5. the post office, at night
+  (() => {
+    const w = S ? V + 30 : Math.max(V + 60, 1560); const ox = S ? 42 : w - 960; const bw = S ? V - 24 : 860, by = S ? 616 : 330; const dome = (x, y, r) => `${R(x - r, y, r * 2, 60, v('w'))}${R(x + r - 14, y, 14, 60, v('ws'))}${Pa(`M${x - r - 6} ${y}C${x - r - 6} ${y - r * 1.35} ${x - r * 0.35} ${y - r * 1.5} ${x} ${y - r * 1.95}C${x + r * 0.35} ${y - r * 1.5} ${x + r + 6} ${y - r * 1.35} ${x + r + 6} ${y}Z`, v('w'))}${Pa(`M${x} ${y - r * 1.95}C${x + r * 0.35} ${y - r * 1.5} ${x + r + 6} ${y - r * 1.35} ${x + r + 6} ${y}H${x + r * 0.42}C${x + r * 0.6} ${y - r} ${x + r * 0.2} ${y - r * 1.5} ${x} ${y - r * 1.95}Z`, v('ws'))}${R(x - 2.5, y - r * 2.35, 5, r * 0.45, v('w'))}`;
+    let s = ground(w) + dome(ox + bw * 0.14, by - 58, S ? 34 : 74) + dome(ox + bw * 0.86, by - 58, S ? 34 : 74) + facade(ox, by, bw) + R(ox - 12, by - 12, bw + 24, 24, v('w')) + R(ox, by + 12, bw, 12, v('ws')); let k = 0; for (let x = ox; x < ox + bw - 10; x += S ? 24 : 34) s += Pa(`M${x + 4} ${by - 12}l${S ? 8 : 13}-${S ? 16 : 24} ${S ? 8 : 13} ${S ? 16 : 24}Z`, v('w'));
+    const aw = bw * 0.2, ay = by + (S ? 64 : 150); [0.2, 0.4, 0.6].forEach((t) => { const x = ox + bw * t + (bw * 0.2 - aw) / 2 + 8; const W = aw - 16; const r = W / 2; const h = (y0, q) => `M${x + q} ${GY}V${y0 + r + 14}C${x - r * 0.24 + q} ${y0 + r * 0.7} ${x + r * 0.14 + q} ${y0 - 4 + q} ${x + r} ${y0 - 10 + q}C${x + W - r * 0.14 - q} ${y0 - 4 + q} ${x + W + r * 0.24 - q} ${y0 + r * 0.7} ${x + W - q} ${y0 + r + 14}V${GY}Z`; s += Pa(h(ay, -7), v('ws')) + Pa(h(ay, 5), v('glass')) + R(x + r - 3, ay + 40, 6, GY - ay - 40, v('b')) + R(x + 5, ay + r + 40, W - 10, 6, v('b')); });
+    [0.06, 0.845].forEach((t) => { const x = ox + bw * t, W = bw * 0.095; s += Pa(arch(x, by + (S ? 60 : 130), W, S ? 60 : 130), v('glass')) + Pa(arch(x, by + (S ? 146 : 330), W, S ? 60 : 130), v('glass')); });
+    const mx = S ? V - 62 : ox - 92; s += Pa(`M${mx + 64} ${GY + 40}l60-26h-70Z`, v('ink'), 'opacity=".3"') + R(mx + 20, 800, 24, 104, v('ink')) + `<g class="mail">${R(mx - 14, 640, 92, 172, '#ffc72e', 14)}${R(mx + 56, 640, 22, 172, '#dd9a10', 10)}${R(mx + 2, 682, 58, 11, '#101a52', 5)}${Pa(`M${mx + 8} 716h44v32h-44z`, '#101a52')}${Pa(`M${mx + 8} 716l22 18 22-18`, 'none', 'stroke="#ffc72e" stroke-width="4"')}</g>`;
+    
+    stops.push(['Post office', X + w - V / 2]);
+    block(w, s, `<div class="at night" id="contact" style="${at(S ? 56 : 116, S ? 112 : 140, S ? V - 52 : Math.max(430, ox - 200))}"><h2>The post office never closes.</h2><p>Tell me what you sell and send me your Instagram page. We’ll open your shop from there.</p><p class="acts"><a class="btn y" data-mail>Write to me</a><a class="btn" data-git target="_blank" rel="noopener">See my code</a></p></div>${S ? '' : lamp(ox + bw + 42)}`);
+  })();
+  $('#street').innerHTML = html; const LEN = X;
+
+  /* ---------- sky, sea and the far shore ---------- */
+  const farW = V + (LEN - V) * 0.24 + 40; (() => {
+    let s = `${R(-20, 560, farW + 40, 440, v('sea'))}`; let h = 'M-20 566'; let x = -20; let cubes = ''; while (x < farW + 40) { const e = (LEN - V) * 0.24; const dip = 1 - 0.86 * Math.max(smooth(V * 0.5, V * 0.7, x) * (1 - smooth(V * 1.02, V * 1.25, x)), smooth(e - 260, e - 40, x) * (1 - smooth(e + V * 0.42, e + V * 0.62, x))); const y = 552 - ((Math.sin(x * 0.0021 + 0.6) * 0.5 + 0.5) * 170 + Math.sin(x * 0.009) * 16) * dip; h += `L${x} ${y.toFixed(0)}`; for (let q = y + 10; q < 548; q += 24) if (rnd() < 0.74) { const cw = 17 + rnd() * 20; const cx = x + rnd() * 26; cubes += R(cx.toFixed(0), q.toFixed(0), cw.toFixed(0), 26, v('far2')) + R((cx + cw * 0.68).toFixed(0), q.toFixed(0), (cw * 0.32).toFixed(0), 26, v('far')) + (rnd() < 0.42 ? R((cx + 5).toFixed(0), (q + 8).toFixed(0), 5, 8, v('glass')) : ''); } x += 32; }
+    s = `${Pa(`${h}L${farW + 40} 566Z`, v('far'))}${cubes}${s}`; for (let i = 0; i < farW / 60; i++) s += R((rnd() * farW).toFixed(0), (580 + rnd() ** 1.4 * 270).toFixed(0), (40 + rnd() * 150).toFixed(0), 5, v('sea2'), 2.5);
+    for (let i = 0; i < farW / 520; i++) { const bx = 260 + i * 520 + rnd() * 160, y = 604 + rnd() * 90; s += `<g class="boat">${Pa(`M${bx} ${y}h64l-12 18h-42Z`, v('ink'))}${Pa(`M${bx + 30} ${y - 6}V${y - 78}L${bx + 66} ${y - 6}Z`, '#fff')}${Pa(`M${bx + 24} ${y - 6}V${y - 58}L${bx + 2} ${y - 6}Z`, v('mag'))}</g>`; }
+    $('#far').innerHTML = `<svg viewBox="0 0 ${farW} 1000" style="left:0;width:calc(var(--u)*${farW})">${s}</svg>`;
+    let k = `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${v('sky1')}"/><stop offset=".62" stop-color="${v('sky2')}"/></linearGradient></defs>${R(0, 0, V + 2, 700, 'url(#sk)')}<g id="stars">`; for (let i = 0; i < 90; i++) { const a = rnd() * V, b = rnd() * 430; if (S ? b > 90 && b < 500 : a < V * 0.4 && b > 110) continue; k += `<circle cx="${a.toFixed(0)}" cy="${b.toFixed(0)}" r="${(1 + rnd() * 2.4).toFixed(1)}" fill="${v('star')}"/>`; } k += `</g><circle id="sun" cx="0" cy="0" r="${S ? 58 : 86}" fill="${v('sun')}"/>`;
+    for (let i = 0; i < 4; i++) { const cx = rnd() * V, y = 110 + i * 74, w = 150 + rnd() * 170; k += `<g class="cloud" data-x="${cx.toFixed(0)}" data-s="${(8 + i * 5)}" opacity=".9">${R(0, y, w, 30, v('far2'), 15)}${R(w * 0.24, y - 24, w * 0.46, 40, v('far2'), 20)}</g>`; }
+    for (let i = 0; i < 3; i++) k += `<path class="gull" data-x="${V * (0.5 + i * 0.13)}" data-y="${170 + i * 44}" d="" fill="none" stroke="${v('w')}" stroke-width="6" stroke-linecap="round"/>`;
+    $('#sky').innerHTML = `<svg viewBox="0 0 ${V} 1000" style="left:0;width:100vw" preserveAspectRatio="none">${k}</svg>`;
+  })();
+  let near = ''; [...Array(Math.floor(LEN * 1.18 / (S ? 620 : 900)))].forEach((_, i) => { near += tin((S ? 640 : 1180) + i * (S ? 620 : 900), i); }); $('#near').innerHTML = near;
+
+  // the cat, who knows the way
+  $('#cat').innerHTML = `<svg viewBox="-20 -40 240 190" style="top:auto;bottom:calc(var(--u)*${S ? 24 : 18});height:calc(var(--u)*${S ? 128 : 150});left:0"><g id="kit"><path id="tail" fill="none" stroke="${v('ink')}" stroke-width="13" stroke-linecap="round"/><g id="legs" stroke="${v('ink')}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"><path/><path/><path/><path/></g><g id="bod"><path d="M36 66C36 44 56 40 78 42c26 2 44 0 62-4 16-3 22 12 18 30-4 20-20 26-44 26H66C46 94 36 86 36 66Z" fill="${v('ink')}"/><g id="hd"><path d="M140 34L143 2l20 14h12L195 2l3 32c4 26-12 38-29 38s-33-12-29-38Z" fill="${v('ink')}"/><ellipse class="eye" cx="162" cy="36" rx="5" ry="6.500" fill="#ffc72e"/><ellipse class="eye" cx="182" cy="36" rx="5" ry="6.500" fill="#ffc72e"/><path d="M168 48h8l-4 5Z" fill="#f0327a"/></g></g></g></svg>`;
+
+  $$('[data-mail]').forEach((a) => { a.href = `mailto:${PROFILE.email}`; }); $$('[data-git]').forEach((a) => { a.href = PROFILE.github; });
+  $('.line').innerHTML = stops.map(([n], i) => `<a href="#" data-s="${i}" aria-label="${n}">${n}</a>`).join('');
+
+  /* ---------- walking ---------- */
+  const walk = $('#walk'), street = $('#street'), far = $('#far'), nearL = $('#near'); let dist = 0; const layout = () => { U = innerHeight / 1000; dist = Math.max(1, (LEN * U) - innerWidth); walk.style.height = `${dist + innerHeight}px`; };
+  let lenis = null; if (!reduce) { lenis = new Lenis({ lerp: 0.085 }); window.__lenis = lenis; }
+  const goTo = (u, now) => { const y = clamp(u * U - innerWidth / 2, 0, dist); if (lenis && !now) lenis.scrollTo(y, { duration: 2.2, easing: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2) }); else scrollTo(0, y); };
+  $('.line').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); goTo(stops[a.dataset.s][1]); });
+  // keyboard users get walked to whatever they focus
+  street.addEventListener('focusin', (e) => { if (!e.target.matches(':focus-visible')) return; $('.view').scrollLeft = 0; street.scrollLeft = 0; const r = e.target.getBoundingClientRect(), b = street.getBoundingClientRect(); goTo((r.left - b.left + r.width / 2) / U, true); });
+
+  const shutters = $$('.shop').map((el, i) => ({ el, m: $('.metal', el), b: $('.board', el), cx: shops[i].cx, k: -1, up: PROJECTS[i].soon ? 24 : 95.5 })); const shirts = $$('.shirt').map((el, i) => ({ el, a: 0, v: 0, i })); const legs = $$('#legs path'), tail = $('#tail'), kit = $('#kit'), hd = $('#hd'), eyes = $$('.eye'), clouds = $$('.cloud'), gulls = $$('.gull'), sun = $('#sun'), stars = $('#stars'), links = $$('.line a'); const catX = S ? 0.12 : 0.17;
+  let last = scrollY, vel = 0, step = 0, face = 1, prev = performance.now(), cur = -1, frames = 0, fT = prev; const t0 = prev;
+  function frame(now) {
+    requestAnimationFrame(frame); if (lenis) lenis.raf(now); if (document.hidden) { prev = now; return; } const dt = Math.min(50, now - prev); prev = now; const T = reduce ? 0 : (now - t0) / 1000;
+    const y = clamp(scrollY, 0, dist), t = y / dist; const d = y - last; last = y; vel += (d - vel) * 0.2; const x = y / U;
+    street.style.transform = `translate3d(${-y}px,0,0)`; far.style.transform = `translate3d(${-y * 0.24}px,0,0)`; nearL.style.transform = `translate3d(${-y * 1.18}px,0,0)`; hour(t);
+    const st = t < 0.8 ? t / 0.8 : (t - 0.8) / 0.2; const sx = t < 0.8 ? V * (0.9 - st * 0.35) : V * (S ? 0.8 : 0.36), sy = t < 0.8 ? 150 + Math.sin(st * Math.PI) * -60 + st ** 3 * 470 : 700 - smooth(0, 1, st) * (S ? 640 : 590); sun.setAttribute('cx', sx.toFixed(1)); sun.setAttribute('cy', sy.toFixed(1)); stars.style.opacity = smooth(0.78, 0.95, t);
+    shutters.forEach((s) => { const c = (s.cx - x) / V; const k = reduce ? 1 : 1 - smooth(0.5, 0.98, c); if (Math.abs(k - s.k) > 0.002) { s.k = k; const j = k > 0 && k < 1 ? Math.sin(k * 70) * 0.5 : 0; s.m.style.transform = `translateY(${-(k * s.up + j).toFixed(2)}%)`; } const b = reduce ? 1 : 1 - smooth(S ? 0.02 : 0.54, S ? 0.4 : 0.86, c); if (b !== s.bk) { s.bk = b; s.b.style.transform = `perspective(900px) rotateX(${(1 - b) * -88}deg)`; } });
+    if (!reduce) shirts.forEach((s) => { const w = Math.sin(T * 1.7 + s.i * 0.8) * 2.6 + Math.sin(T * 0.9 + s.i) * 1.8 + clamp(vel * 0.55, -26, 26); s.v = (s.v + (w - s.a) * 0.05) * 0.9; s.a += s.v; s.el.style.transform = `rotate(${s.a.toFixed(2)}deg)`; });
+    clouds.forEach((c) => { const q = ((+c.dataset.x + T * +c.dataset.s - y * 0.04) % (V + 420) + V + 420) % (V + 420) - 380; c.setAttribute('transform', `translate(${q.toFixed(1)} 0)`); });
+    gulls.forEach((g, i) => { const gx = ((+g.dataset.x + T * 26 - y * 0.1) % (V + 160) + V + 160) % (V + 160) - 80, gy = +g.dataset.y + Math.sin(T * 0.8 + i) * 16, f = Math.sin(T * 7 + i * 2) * 9; g.setAttribute('d', `M${(gx - 24).toFixed(0)} ${(gy - f).toFixed(1)}Q${(gx - 10).toFixed(0)} ${(gy - 12).toFixed(1)} ${gx.toFixed(0)} ${gy.toFixed(1)}Q${(gx + 10).toFixed(0)} ${(gy - 12).toFixed(1)} ${(gx + 24).toFixed(0)} ${(gy - f).toFixed(1)}`); });
+    // cat gait: diagonal pairs, faster legs when you scroll faster
+    const sp = Math.abs(vel); if (sp > 0.6) face = vel > 0 ? 1 : -1; step += clamp(sp, 0, 60) * 0.021; const go = clamp(sp / 7); [[56, 0], [74, Math.PI], [124, Math.PI * 0.9], [142, -0.1]].forEach(([hx, ph], i) => { const a = Math.sin(step * 2.1 + ph) * 0.72 * go, lift = Math.max(0, Math.cos(step * 2.1 + ph)) * 15 * go; const kx = hx + Math.sin(a) * 26, ky = 84 + Math.cos(a) * 26 - lift * 0.4; const fx = hx + Math.sin(a) * 50 - (i < 2 ? 4 : -2) * go, fy = 136 - lift; legs[i].setAttribute('d', `M${hx} 82L${kx.toFixed(1)} ${ky.toFixed(1)}L${fx.toFixed(1)} ${fy.toFixed(1)}h7`); });
+    const tw = Math.sin(T * 2.2) * 12; tail.setAttribute('d', `M44 62C${16 - go * 8} ${58 - go * 6} ${8 + tw * 0.3} ${22 + go * 18} ${2 + tw} ${-8 + go * 34}`); hd.setAttribute('transform', `translate(${go * 4} ${Math.sin(step * 4.2) * 2.5 * go - (1 - go) * 2 + Math.sin(T * 1.3) * 1.2})`); eyes.forEach((e) => e.setAttribute('ry', (T % 4.3) < 0.13 ? 0.8 : 6.5)); const bob = Math.abs(Math.sin(step * 2.1)) * 5 * go; kit.setAttribute('transform', face > 0 ? `translate(0 ${-bob})` : `translate(200 ${-bob}) scale(-1 1)`); $('#cat').style.transform = `translate3d(${innerWidth * catX}px,0,0)`;
+    let near = 0; stops.forEach((s, i) => { if (Math.abs(s[1] - (i ? x + V / 2 : x)) < Math.abs(stops[near][1] - (near ? x + V / 2 : x))) near = i; }); if (t > 0.995) near = stops.length - 1; if (near !== cur) { cur = near; links.forEach((a, i) => (i === near ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
+    if (++frames === 60) { window.__fps = Math.round(60000 / (now - fT)); frames = 0; fT = now; }
+  }
+  layout(); let lw = innerWidth, lh = innerHeight, rz; addEventListener('resize', () => { if (S && innerWidth === lw) return; clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth / innerHeight - lw / lh) > 0.02) location.reload(); else { lw = innerWidth; lh = innerHeight; layout(); } }, 200); });
+
+  /* ---------- opening: shutters swing out one window at a time ---------- */
+  const swing = (g, k) => { $$('.sh', g).forEach((s) => gsap.set(s, { svgOrigin: `${s.dataset.o} 0`, scaleX: k })); };
+  $$('.win').forEach((g, i) => {
+    if (reduce) { swing(g, OPEN); return; } const o = { k: 1 }; gsap.to(o, { k: OPEN, duration: 1.15, delay: 0.35 + i * 0.16, ease: 'back.out(1.25)', onUpdate: () => swing(g, o.k) }); gsap.from($('.g0', g), { attr: { y: '+=330' }, duration: 0.95, delay: 0.72 + i * 0.16, ease: 'expo.out' });
+    let k = 0, busy = false; g.style.cursor = 'pointer'; g.addEventListener('pointerenter', () => { if (busy) return; busy = true; const c = { k: OPEN }, end = c.k; gsap.timeline({ onComplete: () => { busy = false; } }).to(c, { k: 1, duration: 0.26, ease: 'power2.in', onUpdate: () => swing(g, c.k) }).add(() => { gsap.set($(`.g${k}`, g), { opacity: 0 }); k = (k + 1) % 3; gsap.set($(`.g${k}`, g), { opacity: 1 }); }).to(c, { k: end, duration: 0.7, ease: 'back.out(1.5)', onUpdate: () => swing(g, c.k) }); });
+  });
+  if (!reduce) { gsap.from('.hello>*:not(h1)', { x: 90, clipPath: 'inset(0 100% 0 0)', duration: 1.1, stagger: 0.1, delay: 0.9, ease: 'expo.out', clearProps: 'clipPath,transform' }); gsap.to('.fr', { rotation: 2.6, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 0.4 }); $$('.boat').forEach((b, i) => gsap.to(b, { x: i % 2 ? -70 : 70, y: 5, duration: 9 + i, yoyo: true, repeat: -1, ease: 'sine.inOut' })); $$('.plate').forEach((p) => p.addEventListener('pointerenter', () => gsap.fromTo(p, { rotation: 5 }, { rotation: 0, duration: 1.5, ease: 'elastic.out(1.2,.25)', overwrite: true }))); $('.mail').addEventListener('pointerenter', () => gsap.fromTo('.mail', { y: -12 }, { y: 0, duration: 0.8, ease: 'bounce.out', overwrite: true })); }
+  requestAnimationFrame(frame);
+})();

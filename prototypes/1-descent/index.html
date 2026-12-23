@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elias, from the summit to the sea</title>
+<meta name="description" content="Elias, 19, AI student in Algiers. Websites for Instagram businesses.">
+<link rel="icon" href="../../shared/icon.svg">
+<link rel="stylesheet" href="../../shared/fonts/geologica.css">
+<link rel="stylesheet" href="../../shared/fonts/readex.css">
+<link rel="stylesheet" href="../../shared/fonts/tifinagh.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="sun"></span></div>
+<h1 class="name" aria-label="Elias"><span aria-hidden="true">E</span><span aria-hidden="true">l</span><span aria-hidden="true">i</span><span aria-hidden="true">a</span><span aria-hidden="true">s</span></h1>
+<canvas id="land" aria-hidden="true"></canvas>
+
+<main id="page">
+  <section class="hero" data-stop="summit">
+    <div class="hero-copy">
+      <p class="lead">I’m 19 and I study artificial intelligence in Algiers. I also build websites for Instagram businesses.</p>
+      <p>A model learns by feeling for the slope, taking a step down, and doing it again. Scroll, and this page does the same: 2,308 metres of it, from the top of the Djurdjura to the sea.</p>
+      <p class="acts"><a class="btn" href="#crochet">See the websites</a><a class="btn ghost" data-mail>Write to me</a></p>
+    </div>
+  </section>
+
+  <div id="projects"></div>
+
+  <section class="ground" id="skills" data-stop="cut">
+    <div class="ground-head">
+      <h2>What the hill is made of</h2>
+      <p>Cut straight through it and the tools show up in layers.</p>
+    </div>
+    <ol class="strata" id="strata"></ol>
+  </section>
+
+  <section class="signs" id="languages" data-stop="town">
+    <div class="sign" role="group" aria-label="Languages">
+      <div class="post" aria-hidden="true"></div><div class="post two" aria-hidden="true"></div>
+      <h2>Four ways to say hello, all of them open</h2>
+      <ul>
+        <li lang="ar" dir="rtl"><b>العربية</b><span>مرحبا</span></li>
+        <li lang="zgh"><b>ⵜⴰⵎⴰⵣⵉⵖⵜ</b><span>ⴰⵣⵓⵍ</span></li>
+        <li lang="fr"><b>Français</b><span>TCF, C2</span></li>
+        <li lang="en"><b>English</b><span>EF SET, C2</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sea" id="contact" data-stop="sea">
+    <div>
+      <h2>Sea level.<br>Good place to talk.</h2>
+      <p>If you run a shop from your phone and want a site people remember, tell me what you sell.</p>
+      <p class="acts"><a class="btn" data-mail>Write to me</a><a class="btn ghost" data-git target="_blank" rel="noopener">See my code</a></p>
+    </div>
+  </section>
+</main>
+
+<nav class="profile" aria-label="Sections">
+  <output id="alt">2,308 m</output>
+  <div class="track"><svg id="prof" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path class="all"/><path class="done"/></svg><i id="dot" aria-hidden="true"></i><div id="stops"></div></div>
+</nav>
+
+<script src="../../shared/profile.js"></script>
+<script src="../../shared/logos.js"></script>
+<script src="../../shared/live-screen.js"></script>
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/switch.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
