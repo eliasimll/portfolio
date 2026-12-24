@@ -1,0 +1,168 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sand:#ffd9ae;--pale:#fff1e2;--dark:#3a0711;--side:5vw;--out:cubic-bezier(.16,.84,.24,1)}
+html{background:#5b0d1c;color:var(--pale);overflow-x:clip;scrollbar-width:thin;scrollbar-color:var(--sand) #2a0610;-webkit-text-size-adjust:100%}
+html.staged{overflow:hidden}
+body{font:450 clamp(1.02rem,1.2vw,1.35rem)/1.5 'Kufam',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--sand);color:var(--dark)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+svg{display:block}
+
+/* the sand writes these words; the text itself stays here for screen readers, and shows if the sand can't run */
+.vh,.in-sand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#plate{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y;cursor:crosshair}
+main{position:relative;z-index:1;pointer-events:none}
+main a,main button,main input,main label{pointer-events:auto}
+section{height:150vh;height:150svh;position:relative}
+.say{height:115vh;height:115svh}
+#soon{height:180vh;height:180svh}
+#contact{height:100vh;height:100svh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* type */
+.lead,h2{font-weight:750;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+.lead{font-size:clamp(1.55rem,2.5vw,2.9rem)}
+h2{font-size:clamp(2.3rem,4.4vw,5.2rem)}
+p{text-wrap:pretty}
+.what{font-weight:700}
+
+/* controls */
+.btn,.chip{font-weight:700;text-decoration:none;border:0;border-radius:6px;cursor:pointer;transition:background-color .2s,color .2s,transform .2s var(--out)}
+.btn{display:inline-flex;align-items:center;gap:.55em;min-height:2.75rem;padding:.5em 1.25em;background:var(--sand);color:var(--dark)}
+.btn svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.btn.alt{background:none;color:var(--pale);box-shadow:inset 0 0 0 2px var(--sand)}
+.btn:active,.chip:active{transform:translateY(1px)}
+@media (hover:hover){.btn:hover{background:#fff}.btn.alt:hover{background:var(--sand);color:var(--dark)}.chip:hover{background:#6b1027}}
+.acts{display:flex;flex-wrap:wrap;gap:.6em}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1.05em;background:#2a0610;color:var(--pale);font-size:1rem}
+.chip.icon{width:2.75rem;padding:0}
+.chip.icon svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip.icon svg>path:first-child{fill:currentColor}
+.cross,[aria-pressed=true] .waves{display:none}
+[aria-pressed=true] .cross{display:block}
+.skip{position:fixed;z-index:9;left:var(--side);top:12px;padding:.7em 1.1em;background:var(--sand);color:var(--dark);font-weight:700;border-radius:6px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+#bar{position:fixed;z-index:4;left:0;right:0;top:max(12px,env(safe-area-inset-top));padding:0 max(12px,1.8vw);display:flex;gap:.5rem;pointer-events:none}
+#bar .chip{pointer-events:auto}
+#bar .me{margin-right:auto}
+#bar .me,#bar .write{transition:opacity .3s,visibility .3s,background-color .2s}
+[data-at=top] #bar .me,[data-at=contact] #bar .write{opacity:0;visibility:hidden}
+
+/* hero and contact share one footing: the sand writes above it */
+.foot{position:absolute;left:var(--side);right:var(--side);bottom:8svh;display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:end}
+.col{display:grid;gap:.9em;justify-items:start}
+#contact .foot{grid-template:'note ask' auto 'note acts' 1fr/1.1fr 1fr;gap:1.1rem 5vw;align-items:start}
+#ask{grid-area:ask}
+#note{grid-area:note}
+#contact .acts{grid-area:acts}
+#contact .col>p{max-width:24em}
+#insta{gap:.28em}
+label{font-weight:700}
+input{width:min(100%,30rem);min-height:3.2rem;padding:0 .8em;font-size:1.25rem;font-weight:650;background:#2a0610;border:2px solid var(--sand);border-radius:6px}
+input::placeholder{color:#d9b7a6;opacity:1}
+input:focus-visible{outline-offset:2px}
+
+/* a finished site */
+.card{position:absolute;left:var(--side);top:50%;transform:translateY(-50%);height:min(74svh,43.4vw);aspect-ratio:1000/834;border-radius:5px;overflow:hidden;background:var(--tint);box-shadow:0 1.4vh 3vh -.6vh rgba(20,0,6,.55)}
+.card video{width:100%;height:100%;object-fit:cover;display:block}
+.card .open{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:1.1rem;background:none;border:0;cursor:pointer;text-decoration:none;border-radius:5px;outline-offset:-6px}
+.card .open span{background:var(--sand);color:var(--dark);font-weight:700;padding:.55em 1.1em;border-radius:6px;opacity:0;transform:translateY(.6em);transition:opacity .25s,transform .35s var(--out)}
+.card .pause{position:absolute;right:.7rem;bottom:.7rem;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(30,2,10,.82);cursor:pointer;display:grid;place-items:center}
+.pause svg{width:1.15rem;height:1.15rem;fill:currentColor}
+.pause .go,.pause[aria-pressed=true] .halt{display:none}
+.pause[aria-pressed=true] .go{display:block}
+@media (hover:hover){.card .open:hover span{opacity:1;transform:none}.card .pause:hover{background:#6b1027}}
+.txt{position:absolute;left:62.5vw;right:var(--side);top:50%;transform:translateY(-50%);display:grid;gap:1em;justify-items:start;transition:opacity .3s}
+.flip .card{left:auto;right:var(--side)}
+.flip .txt{left:var(--side);right:62.5vw}
+.stack{display:flex;gap:.7em;height:1.6em}
+.stack svg{height:100%;width:1.6em;fill:var(--pale)}
+.staged .txt,.staged #bar{opacity:0}
+
+/* what I work with */
+#tools h2{position:absolute;left:var(--side);top:max(8svh,4.6rem)}
+#logos{list-style:none;position:absolute;left:var(--side);right:var(--side);top:24svh;bottom:16svh;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(0,1fr)}
+#logos li{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;text-align:center;font-weight:600;font-size:max(.95rem,14px);line-height:1.3;padding-bottom:1.4svh}
+#logos i{display:block;width:100%;height:100%;min-height:0}
+#logos i svg{display:none}
+.note{position:absolute;left:var(--side);bottom:6svh;max-width:44em}
+
+.say p{position:fixed;left:50%;bottom:8svh;transform:translateX(-50%);font-size:clamp(1.25rem,1.9vw,2.1rem);white-space:nowrap;opacity:0;transition:opacity .35s}
+.say.on p{opacity:1}
+
+/* a site, opened */
+#stage{position:fixed;inset:6svh 5vw;width:auto;height:auto;max-width:none;max-height:none;border:0;border-radius:8px;overflow:hidden;background:#2a0610;color:var(--pale);grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+#stage[open]{display:grid}
+#stage::backdrop{background:none}
+#stage .top{display:flex;align-items:center;gap:.4rem;padding:.4rem .4rem .4rem 1.1rem}
+#stage h2{flex:1;min-width:0;font-size:1.25rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage .chip{flex:none;background:#53101f;white-space:nowrap}
+#stage #stage-close{background:var(--sand);color:var(--dark)}
+#stage .view{position:relative;background:var(--tint,#2a0610)}
+#stage .view>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+#stage #stage-still{bottom:auto;height:auto;background:top/100% auto no-repeat;transform-origin:0 0;z-index:1;transition:opacity .5s}
+#stage.leaving #stage-still{transition-duration:.16s}
+#stage.leaving #stage-wait{opacity:0}
+#stage-wait{z-index:2;inset:auto 0 0 0!important;height:auto!important;width:fit-content!important;margin:0 auto 1.4rem;padding:.6em 1.1em;background:#2a0610;border-radius:6px;font-weight:650;transition:opacity .3s}
+#stage.ready #stage-still,#stage.ready #stage-wait{opacity:0;pointer-events:none}
+@media (hover:hover){#stage .chip:hover{background:#7a1a30}#stage #stage-close:hover{background:#fff}}
+
+/* tall screens */
+@media (max-aspect-ratio:1/1){
+  :root{--side:6vw}
+  h2{font-size:clamp(2rem,9.2vw,4.4rem)}
+  .foot{grid-template-columns:minmax(0,1fr);gap:.9rem;bottom:max(4svh,1.2rem)}
+  .lead{font-size:clamp(1.5rem,6.4vw,3rem)}
+  #contact .foot{grid-template:'ask' auto 'note' auto 'acts' auto/minmax(0,1fr);gap:1.35rem}
+  .card,.flip .card{top:max(4.6rem,8.6svh);transform:none;height:45svh;aspect-ratio:390/560;max-width:88vw}
+  .txt,.flip .txt{left:var(--side);right:var(--side);top:auto;bottom:max(3svh,1rem);transform:none;gap:.62em}
+  #logos{grid-template-columns:repeat(3,1fr);left:3vw;right:3vw;top:max(17svh,7.6rem);bottom:14.5svh}
+  #logos li{font-size:max(.9rem,14px);padding-bottom:.5svh}
+  .note{right:var(--side);bottom:max(3svh,1rem)}
+  .say p{bottom:7svh}
+  .long{display:none}
+  #stage{inset:max(8px,env(safe-area-inset-top)) 8px 8px}
+  #stage .chip{font-size:.95rem;padding:0 .85em}
+}
+@media (max-aspect-ratio:1/1) and (max-height:700px){
+  body{font-size:1rem;line-height:1.42}
+  .card,.flip .card{height:42svh}
+  .txt,.flip .txt{gap:.5em}
+  .stack{height:1.35em}
+  #contact .foot{gap:.85rem}
+  #contact h2{font-size:1.6rem}
+  #contact .acts{gap:.4rem}
+  #contact .btn{min-height:2.75rem;padding-block:.3em}
+}
+/* a phone on its side */
+@media (min-aspect-ratio:1/1) and (max-height:520px){
+  body{font-size:.95rem;line-height:1.4}
+  h2{font-size:1.9rem}
+  .lead{font-size:1.35rem}
+  .foot{bottom:5svh}
+  #top .btn{display:none}
+  .txt{gap:.5em}.stack{display:none}
+  .card{height:min(70svh,43.4vw)}
+  #tools h2{top:5svh;left:9rem}
+  #logos{top:20svh;bottom:15svh}
+  #logos li{font-size:14px;padding-bottom:0}
+  .note{bottom:3svh}
+  input{min-height:2.75rem}
+  #contact .foot{grid-template-columns:1fr 2.1fr;bottom:4svh}
+  #contact h2{font-size:1.5rem}
+  .long{display:none}
+}
+
+/* no WebGL: the same page, set in type */
+.no-gl #plate{display:none}
+.no-gl .in-sand{width:auto;height:auto;clip-path:none;left:var(--side);right:var(--side);top:16svh;overflow:visible;font:800 clamp(6rem,34vw,24rem)/1 'Kufam','Noto Sans Tifinagh',sans-serif;letter-spacing:-.04em;color:var(--sand);text-align:center}
+.no-gl section{background:var(--plate)}
+.no-gl .say p{position:absolute;opacity:1}
+.no-gl #logos i svg{display:block;width:min(60%,4.5rem);height:100%;margin:auto;fill:var(--sand)}
+.no-gl #mute,.no-gl #strike,.no-gl #ask,.no-gl #peek,.no-gl .try{display:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

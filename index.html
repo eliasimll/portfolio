@@ -2,64 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elias, twelve portfolios to choose from</title>
-<link rel="icon" href="shared/icon.svg">
-<link rel="stylesheet" href="shared/fonts/hanken.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:#e3e7f2;color:#151a33}
-body{font:450 1.0625rem/1.45 'Hanken Grotesk',system-ui,sans-serif;padding:clamp(20px,3.4vw,56px);-webkit-font-smoothing:antialiased}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:clamp(34px,5vw,72px)}
-h1{font-size:clamp(2rem,4.4vw,4.2rem);line-height:1;letter-spacing:-.03em;font-weight:650;text-wrap:balance}
-header p{max-width:30em}
-kbd{font:inherit;font-weight:700}
-h2{font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.1;font-weight:650;letter-spacing:-.02em;margin-bottom:clamp(14px,1.6vw,24px)}
-section+section{margin-top:clamp(56px,7vw,110px)}
-ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:clamp(26px,3vw,48px) clamp(16px,2vw,32px)}
-a{color:inherit;text-decoration:none;display:block}
-.shot{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#c6cce0}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
-.shot img.on{opacity:1}
-h3{font-size:1.5rem;line-height:1.2;font-weight:650;letter-spacing:-.015em;margin:16px 0 3px}
-a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-li p{max-width:38em;color:#3b4263}
-:focus-visible{outline:3px solid #2b3df0;outline-offset:6px;border-radius:10px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elias, AI student who designs and builds websites</title>
+<meta name="description" content="Elias is 19, lives in Béjaïa and studies artificial intelligence at ENSIA, in Algiers. He designs and builds websites for businesses that sell on Instagram.">
+<meta name="theme-color" content="#5b0d1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elias, in sand">
+<meta property="og:description" content="Touch the plate and it sings. The sand does the rest.">
+<meta property="og:image" content="site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="shared/fonts/kufam-latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/fonts/kufam.css">
+<link rel="stylesheet" href="shared/fonts/tifinagh.css">
+<link rel="stylesheet" href="site/style.css">
 </head>
 <body>
-<header><h1>Twelve portfolios, one Elias</h1><p>Inside any of them, press <kbd>N</kbd> for the next one, <kbd>P</kbd> for the previous one and <kbd>0</kbd> to come back here.</p></header>
+<a class="skip" href="#work">Skip to my work</a>
+<canvas id="plate" aria-hidden="true"></canvas>
+<header id="bar">
+  <a class="chip me" href="#top">Elias</a>
+  <a class="chip write" href="#contact">Write to me</a>
+  <button class="chip icon" id="mute" type="button" aria-pressed="false" aria-label="Mute the plate" title="Mute the plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5z"/><g class="waves"><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M17.9 6.6a7.7 7.7 0 0 1 0 10.8"/></g><path class="cross" d="m15.6 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
+</header>
 <main>
-<section><h2>The new six</h2><ul id="new"></ul></section>
-<section><h2>The first six</h2><ul id="first"></ul></section>
+  <section id="top" data-plate="#5b0d1c"><div class="pin">
+    <h1 class="in-sand">Elias</h1>
+    <div class="foot keep">
+      <p class="lead">Touch the plate and it sings. The sand does the rest.</p>
+      <div class="col">
+        <p>I’m Elias. I’m 19, I live in Béjaïa and I study artificial intelligence at ENSIA, in Algiers. I design and build websites for businesses that sell on Instagram.</p>
+        <button class="btn alt" id="strike" type="button">Strike the plate</button>
+      </div>
+    </div>
+  </div></section>
+
+  <div id="work" tabindex="-1"></div>
+
+  <section id="soon" data-plate="#33330f"><div class="pin">
+    <span class="in-sand">Soon</span>
+    <div class="foot keep">
+      <h2>Three more, still under the sand</h2>
+      <div class="col">
+        <p>They aren’t finished, so they stay covered. <span class="try">Strike the plate if you’re curious.</span></p>
+        <button class="btn alt" id="peek" type="button">Take a peek</button>
+        <p class="vh" id="answer" role="status"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="tools" data-plate="#0c3d36"><div class="pin">
+    <h2 class="keep">What I work with</h2>
+    <ul id="logos"></ul>
+    <p class="keep note">I design in Figma and build in code. I’ve also solved more than 150 problems on LeetCode.</p>
+  </div></section>
+
+  <section class="say" id="languages" data-plate="#7b3408"><div class="pin"><h2 class="vh">Four languages</h2><span class="in-sand" lang="ar">أهلا</span><p class="keep"><b>Arabic</b></p></div></section>
+  <section class="say" data-plate="#123a6b"><div class="pin"><span class="in-sand" lang="zgh">ⴰⵣⵓⵍ</span><p class="keep"><b>Tamazight</b></p></div></section>
+  <section class="say" data-plate="#5a1548"><div class="pin"><span class="in-sand" lang="fr">Salut</span><p class="keep"><b>French</b> TCF, C2</p></div></section>
+  <section class="say" data-plate="#0f4a3a"><div class="pin"><span class="in-sand">Hello</span><p class="keep"><b>English</b> EF SET, C2</p></div></section>
+
+  <section id="contact" data-plate="#5b0d1c"><div class="pin">
+    <div class="foot keep">
+      <form class="col" id="ask">
+        <label for="shop">Write your shop’s name in the sand</label>
+        <input id="shop" name="shop" type="text" maxlength="32" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your shop">
+      </form>
+      <div class="col" id="note">
+        <h2>Every shop has its own note</h2>
+        <p>Tell me what you sell and I’ll find the site that suits it.</p>
+      </div>
+      <div class="acts">
+        <a class="btn" id="mail">Write to me</a>
+        <a class="btn alt" id="insta" target="_blank" rel="noopener"><span class="long">Message me on </span>Instagram</a>
+        <button class="btn alt" id="copy" type="button"></button>
+        <a class="btn alt" id="git" target="_blank" rel="noopener">See my code on GitHub</a>
+        <p class="vh" id="said" role="status"></p>
+      </div>
+    </div>
+  </div></section>
 </main>
-<script>
-const NEW = [
-  ['7-piscine', 'Piscine', 'My work is painted on the bottom of a swimming pool. The water is simulated live, so you can splash it, and night falls as you swim down.'],
-  ['8-echo', 'Echo', 'Graphic design, 1960s posters: every line on the page spreads out from a letter. Drag the letters and all the lines follow.'],
-  ['9-angle', 'Angle', 'Graphic design, anamorphosis: giant posters painted across a white building. Each can only be read from one exact spot.'],
-  ['10-clay', 'Clay', 'One lump of plasticine, filmed in stop motion, turns into everything. Press it and it keeps the mark.'],
-  ['11-sand', 'Sand', 'Almost 300,000 grains of sand on a metal plate. Sound moves them into patterns, words and logos.'],
-  ['12-learner', 'Learner', 'Every picture comes from a small neural network that learns as you scroll. At the end, you draw and it learns from you.'],
-];
-const FIRST = [
-  ['1-descent', 'Descent', 'You roll down a paper relief map, from the top of the Djurdjura to the sea, the way a model learns.'],
-  ['2-loom', 'Loom', 'The whole page is one carpet, woven as you scroll. The Jacquard loom ran on punched cards before computers did.'],
-  ['3-rue', 'La Rue', 'A walk through Algiers from morning to midnight. Each site is a shop whose shutter rolls up.'],
-  ['4-pack', 'The Pack', 'Tear open the foil. My sites come out as holographic cards, and the logos are stickers you can peel.'],
-  ['5-stretch', 'Elastic', 'Graphic design, posters: a custom alphabet that stretches to fill the screen, in English, French, Arabic and Tifinagh.'],
-  ['6-studio', 'Studio', 'Graphic design, print: my sites as curling sheets of paper under studio light, with solid 3D logos.'],
-];
-const ALL = [...FIRST, ...NEW], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const card = ([id, n, t]) => `<li><a href="prototypes/${id}/"><div class="shot">${[0, 1, 2].map((k) => `<img src="shared/covers/${id}-${k}.webp" alt="" class="${k ? '' : 'on'}"${k ? ' loading="lazy"' : ''}>`).join('')}</div><h3>${n}</h3><p>${t}</p></a></li>`;
-document.getElementById('new').innerHTML = NEW.map(card).join('');
-document.getElementById('first').innerHTML = FIRST.map(card).join('');
-document.querySelectorAll('li a').forEach((a) => {
-  const im = [...a.querySelectorAll('img')]; let k = 0, t = 0; const show = (n) => { k = n; im.forEach((x, i) => x.classList.toggle('on', i === k)); };
-  const start = () => { clearInterval(t); show(1); if (!reduce) t = setInterval(() => show((k + 1) % 3), 1100); }; const stop = () => { clearInterval(t); show(0); };
-  a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); }); a.addEventListener('pointerleave', stop); a.addEventListener('focus', start); a.addEventListener('blur', stop);
-});
-addEventListener('keydown', (e) => { const p = ALL[+e.key - 1]; if (p && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = `prototypes/${p[0]}/`; });
-</script>
+
+<dialog id="stage" aria-labelledby="stage-name">
+  <div class="top">
+    <h2 id="stage-name"></h2>
+    <a class="chip" id="stage-out" target="_blank" rel="noopener">Open in a new tab</a>
+    <button class="chip" id="stage-close" type="button">Close</button>
+  </div>
+  <div class="view"><canvas id="stage-still"></canvas><p id="stage-wait" role="status"></p></div>
+</dialog>
+
+<script src="shared/profile.js"></script>
+<script src="shared/logos.js"></script>
+<script src="shared/vendor/lenis.min.js"></script>
+<script src="shared/glk.js"></script>
+<script type="module" src="site/main.js"></script>
 </body>
 </html>
