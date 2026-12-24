@@ -76,3 +76,4 @@ HTML, CSS, JavaScript, WebGL2 and the Web Audio API, with [Lenis](https://github
 If you sell something and need a site, or want to talk about any of this:
 
 - Email: [eliasimloul@gmail.com](mailto:eliasimloul@gmail.com)
+- Instagram: [@eliasimll](https://www.instagram.com/eliasimll/)
