@@ -1,0 +1,54 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--w:#f6f4ee;--u:#1f3fbf;--k:#f27fa5;--v:#e8432b;--y:#f6b41a;--e:#0f8f62;--b:#16130f;--s:#a9c2f0}
+html{background:var(--k);color:var(--b);-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:var(--b) var(--k)}
+body{font:500 clamp(1rem,1.2vw,1.35rem)/1.42 'Rethink Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--y);color:var(--b)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#art{position:fixed;inset:0;width:100%;height:100%;display:block}
+#log{position:fixed;z-index:4;right:clamp(12px,1.6vw,28px);top:clamp(10px,1.4vw,24px);background:var(--w);padding:.35em .8em;font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums;pointer-events:none}
+main{position:relative;z-index:1}
+section{height:210vh;position:relative}
+#tools{height:calc(100vh + 19*24vh)}
+#languages{height:500vh}
+#contact{height:130vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.paper{position:absolute;background:var(--w);padding:clamp(16px,1.9vw,34px);display:grid;gap:.8em;text-wrap:pretty}
+.big,h2{font-family:'Londrina Solid';font-weight:900;line-height:.94;text-wrap:balance}
+.intro{left:0;bottom:0;width:63.2vw;min-height:31%;padding-right:3vw;grid-template-columns:1.15fr 1fr;column-gap:2.6vw;align-content:center}
+.big{font-size:clamp(1.9rem,3.5vw,4.2rem);grid-row:span 2}
+h2{font-size:clamp(2.2rem,4.4vw,5.2rem)}
+.job live-screen{position:absolute;right:5vw;top:11vh;width:53vw;height:78vh;--screen-radius:0px;outline:clamp(8px,.9vw,16px) solid var(--w);outline-offset:-1px}
+.job .paper{left:5vw;bottom:9vh;width:31vw}
+.job h2{font-size:clamp(2.6rem,5.4vw,6.4rem)}
+.job .what{font-weight:750}
+.btn{display:inline-block;justify-self:start;background:var(--b);color:var(--w);font-weight:750;text-decoration:none;padding:.72em 1.2em;transition:background-color .2s,color .2s,transform .35s cubic-bezier(.2,1.2,.3,1)}
+.btn:hover{background:var(--u);color:#fff;transform:rotate(-1.5deg)}
+.btn.alt{background:var(--y);color:var(--b)}.btn.alt:hover{background:var(--k);color:var(--b)}
+.stack{display:flex;gap:.6em;height:1.6em}.stack svg{height:100%;width:1.6em}
+.names{left:5vw;top:50%;transform:translateY(-50%);width:44vw}
+#names{list-style:none;display:flex;flex-wrap:wrap;gap:.02em .42em;font:900 clamp(1.5rem,2.75vw,3.3rem)/1.08 'Londrina Solid'}
+#names button{font:inherit;color:inherit;background:none;border:0;padding:0 .12em;cursor:pointer;margin-left:-.12em}
+#names button[aria-pressed=true]{background:var(--b);color:var(--w)}
+.tag{left:50%;bottom:7vh;translate:-50% 0;font:900 clamp(1.4rem,2.3vw,2.8rem)/1 'Londrina Solid';padding:.55em .8em;white-space:nowrap;transform:translateY(calc(100% + 9vh));transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.tag.on{transform:none}
+#sheet{position:absolute;touch-action:none;cursor:crosshair}
+.teach{left:4vw;top:50%;transform:translateY(-50%);width:33vw}
+.inks{display:flex;gap:.5em}
+.inks button{width:2.5em;height:2.5em;border:3px solid var(--w);outline:2px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
+.inks button[aria-checked=true]{outline-color:var(--b);transform:scale(1.12)}
+.acts{display:flex;flex-wrap:wrap;gap:.6em;margin-top:.3em}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.no-gl .paper{position:static;transform:none}.no-gl .pin{height:auto;position:static}.no-gl section{height:auto;min-height:100vh}
+@media (max-aspect-ratio:1/1){
+  #log{font-size:.8rem;right:auto;left:0;top:0}
+  .intro{width:100%;min-height:0;grid-template-columns:1fr;row-gap:.6em;padding:20px 22px 26px}
+  .big{font-size:9.4vw}
+  .job live-screen{left:7vw;right:7vw;width:auto;top:8svh;height:46svh}
+  .job .paper{left:7vw;right:7vw;width:auto;bottom:4svh;padding:16px 18px;gap:.5em}
+  .job h2{font-size:12vw}
+  .names{left:5vw;right:5vw;width:auto;top:auto;bottom:4svh;transform:none}
+  #names{font-size:6.4vw}h2{font-size:10vw}
+  .teach{left:5vw;right:5vw;width:auto;top:auto;bottom:3svh;transform:none;padding:16px 18px;gap:.6em}
+  .tag{font-size:6vw;bottom:5svh}
+}
+@media (prefers-reduced-motion:reduce){.tag,.btn,.inks button{transition:none}}

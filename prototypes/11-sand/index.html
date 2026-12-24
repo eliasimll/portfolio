@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elias, in sand</title>
+<meta name="description" content="Elias, 19, AI student in Algiers. He designs and builds websites for Instagram businesses.">
+<link rel="icon" href="../../shared/icon.svg">
+<link rel="stylesheet" href="../../shared/fonts/kufam.css">
+<link rel="stylesheet" href="../../shared/fonts/tifinagh.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="plate" aria-hidden="true"></canvas>
+<div id="tools-bar"><button id="play" type="button">Play a note</button><button id="mute" type="button">Turn sound off</button></div>
+<main>
+  <section id="top" data-fig="hero" data-plate="#5b0d1c"><div class="pin">
+    <h1 class="vh">Elias</h1>
+    <div class="foot keep">
+      <p class="lead">Drag across the plate and it sings. The sand does the rest.</p>
+      <p>I’m Elias. I’m 19, I live in Béjaïa and I study artificial intelligence at ENSIA, in Algiers. I design and build websites for businesses that sell on Instagram.</p>
+    </div>
+  </div></section>
+  <div id="work"></div>
+  <section id="tools" data-fig="logos" data-plate="#0c3d36"><div class="pin">
+    <h2 class="keep">What I work with</h2><ul id="logos"></ul>
+    <p class="keep note">I design in Figma and build in code. I’ve also solved more than 150 problems on LeetCode.</p>
+  </div></section>
+  <section class="say" data-fig="ar" data-plate="#7b3408" id="languages"><div class="pin"><h2 class="vh">Four languages</h2><p class="keep"><b>Arabic</b></p></div></section>
+  <section class="say" data-fig="zgh" data-plate="#123a6b"><div class="pin"><p class="keep"><b>Tamazight</b></p></div></section>
+  <section class="say" data-fig="fr" data-plate="#5a1548"><div class="pin"><p class="keep"><b>French</b> TCF, C2</p></div></section>
+  <section class="say" data-fig="en" data-plate="#0f4a3a"><div class="pin"><p class="keep"><b>English</b> EF SET, C2</p></div></section>
+  <section id="contact" data-fig="7,12" data-plate="#5b0d1c"><div class="pin">
+    <div class="end keep"><h2>Every shop has its own note</h2><p>Tell me what you sell and I’ll find the site that suits it.</p><p class="acts"><a class="btn" data-mail>Write to me</a><a class="btn alt" data-git target="_blank" rel="noopener">See my code on GitHub</a></p></div>
+  </div></section>
+</main>
+<script src="../../shared/profile.js"></script>
+<script src="../../shared/logos.js"></script>
+<script src="../../shared/live-screen.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/glk.js"></script>
+<script src="../../shared/switch.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

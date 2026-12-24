@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elias, painted by a neural network</title>
+<meta name="description" content="Elias, 19, AI student in Algiers. He designs and builds websites for Instagram businesses.">
+<link rel="icon" href="../../shared/icon.svg">
+<link rel="stylesheet" href="../../shared/fonts/londrina.css">
+<link rel="stylesheet" href="../../shared/fonts/rethink.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="art" aria-hidden="true"></canvas>
+<p id="log" aria-hidden="true"></p>
+<main>
+  <section id="top" data-pic="hero"><div class="pin">
+    <h1 class="vh">Elias</h1>
+    <div class="paper intro">
+      <p class="big">This picture is a neural network that learned to write my name.</p>
+      <p>I’m Elias. I’m 19, I live in Béjaïa and I study artificial intelligence at ENSIA, in Algiers. I design and build websites for businesses that sell on Instagram.</p>
+      <p>Keep scrolling: it learns every picture that comes next. Press and hold to make it forget.</p>
+    </div>
+  </div></section>
+
+  <div id="work"></div>
+
+  <section id="tools" data-logos><div class="pin">
+    <div class="paper names"><h2>It learned my tools too</h2><ul id="names"></ul><p>I design in Figma and build in code. I’ve also solved more than 150 problems on LeetCode.</p></div>
+  </div></section>
+
+  <section id="languages" data-words><div class="pin">
+    <h2 class="vh">Four languages</h2>
+    <p class="paper tag" data-word="arabic">Hello in Arabic</p>
+    <p class="paper tag" data-word="tamazight">Hello in Tamazight</p>
+    <p class="paper tag" data-word="french">Hello in French. TCF, C2</p>
+    <p class="paper tag" data-word="english">Hello in English. EF SET, C2</p>
+  </div></section>
+
+  <section id="contact" data-pic="blank"><div class="pin">
+    <div id="sheet" role="img" aria-label="A blank sheet you can draw on"></div>
+    <div class="paper teach">
+      <h2>Now teach it yourself</h2>
+      <p>Draw on the white sheet. The network trains on your drawing right here, on your device, while you watch.</p>
+      <div class="inks" role="radiogroup" aria-label="Colour"></div>
+      <p class="acts"><a class="btn" data-mail>Write to me</a><a class="btn alt" data-git target="_blank" rel="noopener">See my code on GitHub</a></p>
+    </div>
+  </div></section>
+</main>
+<script src="../../shared/profile.js"></script>
+<script src="../../shared/logos.js"></script>
+<script src="../../shared/live-screen.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/glk.js"></script>
+<script src="../../shared/switch.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

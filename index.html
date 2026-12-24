@@ -3,48 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elias, six portfolios to choose from</title>
+<title>Elias, twelve portfolios to choose from</title>
 <link rel="icon" href="shared/icon.svg">
 <link rel="stylesheet" href="shared/fonts/hanken.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#e3e7f2;color:#151a33}
 body{font:450 1.0625rem/1.45 'Hanken Grotesk',system-ui,sans-serif;padding:clamp(20px,3.4vw,56px);-webkit-font-smoothing:antialiased}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:clamp(22px,3.4vw,48px)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:clamp(34px,5vw,72px)}
 h1{font-size:clamp(2rem,4.4vw,4.2rem);line-height:1;letter-spacing:-.03em;font-weight:650;text-wrap:balance}
 header p{max-width:30em}
 kbd{font:inherit;font-weight:700}
+h2{font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.1;font-weight:650;letter-spacing:-.02em;margin-bottom:clamp(14px,1.6vw,24px)}
+section+section{margin-top:clamp(56px,7vw,110px)}
 ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:clamp(26px,3vw,48px) clamp(16px,2vw,32px)}
 a{color:inherit;text-decoration:none;display:block}
 .shot{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#c6cce0}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .shot img.on{opacity:1}
-h2{font-size:1.5rem;font-weight:650;letter-spacing:-.015em;margin:16px 0 3px}
-a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h3{font-size:1.5rem;line-height:1.2;font-weight:650;letter-spacing:-.015em;margin:16px 0 3px}
+a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 li p{max-width:38em;color:#3b4263}
 :focus-visible{outline:3px solid #2b3df0;outline-offset:6px;border-radius:10px}
 </style>
 </head>
 <body>
-<header><h1>Six portfolios, one Elias</h1><p>Inside any of them, press <kbd>1</kbd> to <kbd>6</kbd> to jump to another and <kbd>0</kbd> to come back here.</p></header>
-<ul id="list"></ul>
+<header><h1>Twelve portfolios, one Elias</h1><p>Inside any of them, press <kbd>N</kbd> for the next one, <kbd>P</kbd> for the previous one and <kbd>0</kbd> to come back here.</p></header>
+<main>
+<section><h2>The new six</h2><ul id="new"></ul></section>
+<section><h2>The first six</h2><ul id="first"></ul></section>
+</main>
 <script>
-const P = [
-  ['1-descent', 'Descent', 'You roll down a paper relief map, from the Djurdjura to the bay of Algiers, the way a model learns.'],
+const NEW = [
+  ['7-piscine', 'Piscine', 'My work is painted on the bottom of a swimming pool. The water is simulated live, so you can splash it, and night falls as you swim down.'],
+  ['8-echo', 'Echo', 'Graphic design, 1960s posters: every line on the page spreads out from a letter. Drag the letters and all the lines follow.'],
+  ['9-angle', 'Angle', 'Graphic design, anamorphosis: giant posters painted across a white building. Each can only be read from one exact spot.'],
+  ['10-clay', 'Clay', 'One lump of plasticine, filmed in stop motion, turns into everything. Press it and it keeps the mark.'],
+  ['11-sand', 'Sand', 'Almost 300,000 grains of sand on a metal plate. Sound moves them into patterns, words and logos.'],
+  ['12-learner', 'Learner', 'Every picture comes from a small neural network that learns as you scroll. At the end, you draw and it learns from you.'],
+];
+const FIRST = [
+  ['1-descent', 'Descent', 'You roll down a paper relief map, from the top of the Djurdjura to the sea, the way a model learns.'],
   ['2-loom', 'Loom', 'The whole page is one carpet, woven as you scroll. The Jacquard loom ran on punched cards before computers did.'],
   ['3-rue', 'La Rue', 'A walk through Algiers from morning to midnight. Each site is a shop whose shutter rolls up.'],
   ['4-pack', 'The Pack', 'Tear open the foil. My sites come out as holographic cards, and the logos are stickers you can peel.'],
   ['5-stretch', 'Elastic', 'Graphic design, posters: a custom alphabet that stretches to fill the screen, in English, French, Arabic and Tifinagh.'],
   ['6-studio', 'Studio', 'Graphic design, print: my sites as curling sheets of paper under studio light, with solid 3D logos.'],
 ];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('list').innerHTML = P.map(([id, n, t]) => `<li><a href="prototypes/${id}/"><div class="shot">${[0, 1, 2].map((k) => `<img src="shared/covers/${id}-${k}.webp" alt="" class="${k ? '' : 'on'}"${k ? ' loading="lazy"' : ''}>`).join('')}</div><h2>${n}</h2><p>${t}</p></a></li>`).join('');
+const ALL = [...FIRST, ...NEW], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const card = ([id, n, t]) => `<li><a href="prototypes/${id}/"><div class="shot">${[0, 1, 2].map((k) => `<img src="shared/covers/${id}-${k}.webp" alt="" class="${k ? '' : 'on'}"${k ? ' loading="lazy"' : ''}>`).join('')}</div><h3>${n}</h3><p>${t}</p></a></li>`;
+document.getElementById('new').innerHTML = NEW.map(card).join('');
+document.getElementById('first').innerHTML = FIRST.map(card).join('');
 document.querySelectorAll('li a').forEach((a) => {
   const im = [...a.querySelectorAll('img')]; let k = 0, t = 0; const show = (n) => { k = n; im.forEach((x, i) => x.classList.toggle('on', i === k)); };
   const start = () => { clearInterval(t); show(1); if (!reduce) t = setInterval(() => show((k + 1) % 3), 1100); }; const stop = () => { clearInterval(t); show(0); };
   a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); }); a.addEventListener('pointerleave', stop); a.addEventListener('focus', start); a.addEventListener('blur', stop);
 });
-addEventListener('keydown', (e) => { const p = P[+e.key - 1]; if (p && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = `prototypes/${p[0]}/`; });
+addEventListener('keydown', (e) => { const p = ALL[+e.key - 1]; if (p && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = `prototypes/${p[0]}/`; });
 </script>
 </body>
 </html>

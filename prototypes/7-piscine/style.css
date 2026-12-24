@@ -1,0 +1,66 @@
+/* Text is laid out here but stays transparent: main.js paints it on the pool floor and the water bends it. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--edge:5.2vw;--navy:#06205c;--white:#ffffff}
+html{overflow-x:clip;background:#5fd3da;scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar{display:none}
+body{font:560 clamp(1.06rem,1.28vw,1.45rem)/1.42 'Wix Madefor Text',system-ui,sans-serif;color:transparent;overflow-x:clip}
+::selection{background:rgba(255,255,255,.4)}
+#water{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:relative}
+section{--ink:var(--navy);position:relative;padding-inline:calc(var(--edge) + 8.4vw);min-height:100vh}
+.hero h1{margin-inline:-3vw;font:400 min(35vw,72vh)/.86 'Bagel Fat One';letter-spacing:-.035em;padding-top:12vh;text-align:center;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:4vw;align-items:start}
+.lead{font:400 clamp(1.7rem,3.1vw,3.7rem)/1.02 'Bagel Fat One';letter-spacing:-.012em;text-wrap:balance}
+.hero .cols{padding-top:7vh}
+.hero{min-height:118vh}
+.job{min-height:112vh;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:3.6vw;align-items:center}
+.job.flip{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.job.flip live-screen{order:2}
+.job.deepish{--ink:var(--white)}
+.job live-screen{height:min(74vh,44vw);--screen-bg:transparent;--screen-radius:0px;--screen-focus:#ffd23c}.job live-screen .ls-view,.job live-screen .ls-bar{opacity:0!important}
+.txt{display:grid;gap:1em;text-wrap:pretty}
+.job h2,.tools h2,.lanes h2{font:400 clamp(2.4rem,4.3vw,5.4rem)/.93 'Bagel Fat One';letter-spacing:-.02em;text-wrap:balance}
+.what{font-weight:760}
+.stack{display:flex;gap:.7em;height:1.7em}.stack i{width:1.7em}
+.pill{display:inline-block;justify-self:start;padding:.75em 1.4em;border-radius:99px;font-weight:760;text-decoration:none;color:transparent}
+.tools,.lanes,.deep{--ink:var(--white)}
+.tools{min-height:150vh;padding-top:14vh}
+.tools h2{max-width:10em}
+#boards{height:92vh}
+.tools>p{max-width:32em;margin-top:3vh}
+.lanes{padding-top:14vh;min-height:170vh}
+.lanes ul{list-style:none;margin-top:7vh}
+.lanes li{height:29vh;display:flex;align-items:center;justify-content:space-between;gap:3vw}
+.lanes li:nth-child(even){flex-direction:row-reverse}
+.lanes b{font:400 min(15vw,25vh)/1 'Bagel Fat One';letter-spacing:-.02em}
+.lanes b:lang(ar){font-family:'Baloo Bhaijaan 2';font-weight:800;letter-spacing:0;font-size:min(16vw,27vh);line-height:1.1}
+.lanes b:lang(zgh){font-family:'Noto Sans Tifinagh';font-size:min(12vw,20vh);letter-spacing:.05em}
+.lanes span{font-weight:700;font-size:1.15em;margin-inline:5vw}
+.deep{min-height:112vh;padding-top:20vh}
+.deep h2{font:400 min(22.5vw,48vh)/.9 'Bagel Fat One';letter-spacing:-.03em;white-space:nowrap}
+.deep .cols{padding-top:10vh}
+.acts{display:flex;flex-wrap:wrap;gap:.7em;justify-content:flex-end}
+.float{position:absolute;left:0;top:0;z-index:2;cursor:grab;touch-action:pan-y;will-change:transform;filter:drop-shadow(0 .18em .2em rgba(4,30,80,.28))}
+.float:active{cursor:grabbing}
+.float svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.float span{position:absolute;left:50%;top:calc(100% + .25em);translate:-50% 0;white-space:nowrap;font:700 .86rem/1 'Wix Madefor Text';color:#fff}
+#depths{position:fixed;z-index:3;left:0;top:0;bottom:0;width:var(--edge);display:grid;align-content:center;gap:1.6vh;justify-items:center}
+#depths a{color:#5c1c31;text-decoration:none;font-weight:760;font-size:clamp(.72rem,.86vw,.95rem);padding:.55em .4em;white-space:nowrap;transition:transform .3s cubic-bezier(.2,1.2,.3,1)}
+#depths a[aria-current]{transform:scale(1.22);color:#0a2a7a}
+#depths a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:4px solid #ffe14a;outline-offset:3px}
+.no-gl body{color:var(--navy)}.no-gl .job live-screen .ls-view{opacity:1!important}
+@media (max-aspect-ratio:1/1){
+  :root{--edge:12px}
+  section{padding-inline:calc(var(--edge) + 18px)}.hero h1{margin-inline:-8px}
+  #depths{display:none}
+  .hero h1{font-size:41vw;padding-top:19vh}
+  .cols{grid-template-columns:1fr;gap:3vh}
+  .lead{font-size:8.6vw}
+  .job,.job.flip{grid-template-columns:1fr;align-content:center;gap:3.4vh;min-height:116vh}.job.flip live-screen{order:0}
+  .job live-screen{height:50vh}
+  .job h2,.tools h2,.lanes h2{font-size:12.4vw}
+  #boards{height:104vh}
+  .lanes li,.lanes li:nth-child(even){flex-direction:column;justify-content:center;align-items:flex-start;gap:.4em}
+  .lanes span{margin-inline:0}.lanes b{font-size:20vw}.lanes b:lang(ar){font-size:21vw}.lanes b:lang(zgh){font-size:15vw}
+  .deep h2{font-size:24vw}.acts{justify-content:flex-start}
+}

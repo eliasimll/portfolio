@@ -1,0 +1,66 @@
+/* The DOM is laid out like a flat poster and stays transparent: main.js paints what it says onto the building. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#f8f6fc;scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar{display:none}
+body{font:500 clamp(1rem,1.18vw,1.3rem)/1.42 'Host Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+ul{list-style:none}
+.shot{position:fixed;inset:0;pointer-events:none;overflow:hidden;color:transparent;--ink:#141018}
+.shot.on{pointer-events:auto}
+.shot a,.shot live-screen{pointer-events:none}
+.shot.on a,.shot.on live-screen{pointer-events:auto}
+.giant{font-weight:800;letter-spacing:-.05em;line-height:.8;white-space:nowrap}
+.lead{font-size:clamp(1.55rem,2.7vw,3.1rem);line-height:1.06;font-weight:750;letter-spacing:-.028em;text-wrap:balance}
+.body{max-width:34em;text-wrap:pretty}
+.p::selection,.p *::selection{background:rgba(20,16,24,.25)}
+.hero .giant{position:absolute;left:4.4vw;top:12vh;font-size:min(39vw,72vh)}
+.foot{position:absolute;left:5vw;right:7vw;bottom:6vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:end}
+.work{--ink:#fff}
+.work live-screen{position:absolute;left:36vw;top:13vh;width:58vw;height:70vh;--screen-bg:transparent;--screen-radius:0px;--screen-focus:#141018}.work live-screen .ls-view,.work live-screen .ls-bar{opacity:0!important}
+.work.flip live-screen{left:6vw}
+.work .txt{position:absolute;left:5vw;width:27vw;bottom:12vh;display:grid;gap:1.6vh}
+.work.flip .txt{left:68vw}
+.work h2{font-size:clamp(2.4rem,5.1vw,6rem);line-height:.9;letter-spacing:-.045em;font-weight:800}
+.work .what{font-weight:700;font-size:1.12em;line-height:1.25}
+.pill{display:inline-block;justify-self:start;font-weight:700;text-decoration:none;color:transparent;padding:.8em 1.35em;border-radius:99px;margin-top:.5em}
+.stack{display:flex;gap:.7em;height:1.7em}
+.stack i{width:1.7em;height:1.7em}
+.tools h2,.tongues h2{position:absolute;left:5vw;top:10vh;font-size:clamp(2.3rem,5.4vw,6.4rem);line-height:.92;letter-spacing:-.045em;font-weight:800}
+#logos{position:absolute;left:5vw;right:5vw;top:25vh;bottom:19vh;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:1vh 1vw}
+#logos li{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:.4em;font-weight:650;font-size:.95em}
+#logos i{width:100%;height:100%}
+.tools .body{position:absolute;left:5vw;right:7vw;bottom:5vh;max-width:none;font-size:1.25em;font-weight:650}
+.tongues ul{position:absolute;left:5vw;right:5vw;top:22vh;bottom:7vh;display:grid;grid-template-columns:1fr 1fr;gap:2vh 5vw}
+.tongues li{display:flex;flex-direction:column;justify-content:flex-end}
+.tongues b{font-weight:800;font-size:clamp(3rem,11.4vw,14rem);line-height:1.02;letter-spacing:-.045em;direction:inherit}
+.tongues b:lang(ar){font-family:'Noto Kufi Arabic';font-size:clamp(2.6rem,9.4vw,12rem);letter-spacing:0;line-height:1.3;text-align:left}
+.tongues b:lang(zgh){font-family:'Noto Sans Tifinagh';font-weight:400;letter-spacing:.02em;font-size:clamp(2rem,6.9vw,8.6rem);line-height:1.5}
+.tongues span{font-weight:650;font-size:1.15em}
+.end .giant{position:absolute;left:4.4vw;top:14vh;font-size:min(20.5vw,50vh);line-height:.86}
+.acts{display:flex;flex-wrap:wrap;gap:.6em;justify-content:flex-end}
+#dots{position:fixed;z-index:3;right:clamp(8px,1.5vw,24px);top:50%;transform:translateY(-50%);display:grid;gap:2px}
+#dots a{width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+#dots a::before{content:'';width:9px;height:9px;border-radius:50%;background:#141018;opacity:.35;transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .3s}
+#dots a:hover::before{opacity:.8}
+#dots a[aria-current]::before{transform:scale(1.7);opacity:1}
+#dots.light a::before{background:#fff}
+#hint{position:fixed;z-index:3;left:50%;bottom:2.2vh;transform:translateX(-50%);font-weight:650;font-size:.95rem;color:#141018;pointer-events:none;transition:opacity .6s}
+#hint.off{opacity:0}
+:focus-visible{outline:3px solid #141018;outline-offset:3px}
+.no-gl .shot{position:relative;min-height:100vh;color:#141018}.no-gl .pill{color:#141018}.no-gl .work live-screen .ls-view{opacity:1!important}
+
+@media (max-aspect-ratio:1/1){
+  .hero .giant{top:17vh;font-size:42.5vw;left:4vw}
+  .foot{grid-template-columns:1fr;gap:2.2vh;left:6vw;right:9vw;bottom:9vh}
+  .work live-screen,.work.flip live-screen{left:9vw;top:8vh;width:82vw;height:47vh}
+  .work .txt,.work.flip .txt{left:7vw;width:80vw;bottom:auto;top:58vh;gap:1.1vh}
+  .work h2{font-size:12.5vw}
+  .tools h2,.tongues h2{left:6vw;top:8vh;font-size:11.5vw}
+  #logos{grid-template-columns:repeat(4,1fr);left:5vw;right:8vw;top:23vh;bottom:18vh;font-size:.82rem}
+  .tools .body{left:6vw;right:12vw;bottom:7vh}
+  .tongues ul{grid-template-columns:1fr;left:6vw;top:18vh;bottom:9vh;gap:0}
+  .tongues b{font-size:20vw}.tongues b:lang(ar){font-size:16vw}.tongues b:lang(zgh){font-size:12.6vw}
+  .end .giant{top:16vh;font-size:21.5vw;left:5vw}
+  .acts{justify-content:flex-start}
+  #dots{right:2px}
+}
