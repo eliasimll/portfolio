@@ -2,6 +2,8 @@
 
 ![The name Elias written in golden sand on a dark red metal plate](site/share.jpg)
 
+**See it live: [eliasimll.vercel.app](https://eliasimll.vercel.app)**
+
 My portfolio is a metal plate covered in sand. Strike it and it sings, and the sand gathers into my name, my work and the languages I speak.
 
 I'm Elias. I'm 19, I live in Béjaïa and I study artificial intelligence at ENSIA, in Algiers. I design and build websites for businesses that sell on Instagram.
